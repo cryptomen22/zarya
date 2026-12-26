@@ -1768,3 +1768,4 @@ body.pc #hud #build{right:var(--x)}
 @media(max-height:480px){#inventory .stash{gap:3px}#itemInfo{min-height:30px}#inventory{--cell:clamp(25px,min(4.55vw,8.95dvh),44px)}}
 html[lang=ru] .englishHelp,html[lang=en] .russianHelp{display:none}
 .englishHelp strong{color:var(--gold)}
+#worlds #importRealm{width:100%;margin-top:8px;color:var(--gold);min-height:40px}#worlds .manageRealm [data-realm=export]{grid-column:1/-1;color:var(--gold)}

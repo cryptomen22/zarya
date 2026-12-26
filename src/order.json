@@ -3,6 +3,7 @@
   "items/inventory",
   "ui/icons",
   "craft/furnace",
+  "saves/backup",
   "saves/worlds",
   "ui/photo",
   "craft/stations",

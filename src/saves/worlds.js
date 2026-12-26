@@ -99,6 +99,7 @@ function Ep(i) {
         f = document.createElement("b"),
         d = document.createElement("small");
       (l.className = "realm"),
+        (l.dataset.world = c),
         (u.className = "enterRealm"),
         u.setAttribute("aria-current", String(c === li)),
         (f.textContent = (h.favorite ? "\u2605  " : "") + (h.name || Ol(h))),
@@ -154,11 +155,13 @@ function Ep(i) {
           },
           "copy",
         ),
+        I("Скачать мир", () => downloadRealm(h), "export"),
         y.append(p),
         l.append(u, g, y),
         n.append(l);
     }
   }
+  setupRealmImport(s);
   K("realms").addEventListener("click", s),
     (K("newRealm").onsubmit = (o) => {
       o.preventDefault();

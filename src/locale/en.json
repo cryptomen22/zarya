@@ -1,4 +1,9 @@
 {
+  "Скачать мир": "Download world",
+  "Восстановить из файла": "Restore from file",
+  "Мир восстановлен": "World restored",
+  "Файл мира повреждён или несовместим": "Damaged or incompatible world file",
+  "Восстановить отдельной копией": "Restore as a separate copy",
   "Заря": "Dawn",
   "Долина ветров": "Valley of Winds",
   "Миры": "Worlds",
