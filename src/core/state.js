@@ -86,7 +86,7 @@ function Ki(i, e = !1) {
       Qe.slots[27] === "torch" || A.item === "torch" || A.item === "lantern"),
     (A.tool = mp[A.item]),
     ma.bar(),
-    an();
+    scheduleWorldSave();
 }
 function op(i) {
   if (A.mount || A.up) return be("Строить можно только на земле");
@@ -236,7 +236,15 @@ var x1,
   au = (i, e) =>
     (i === "Bench" && jr(Je.world.builds, A.x, A.z)?.data.workshop) ||
     Je.nodes.some((t) => t.type === i && Fn(t) < e);
+// Coalesce rapid inventory changes. Explicit saves still flush immediately.
+let saveTimer = null;
+function scheduleWorldSave() {
+  if (!ou || pr || saveTimer !== null) return;
+  saveTimer = setTimeout(an, 750);
+}
 function an() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
   if (!ou || pr) return;
   let { gone: i, builds: e, pets: t } = Je.world.snapshot(),
     {

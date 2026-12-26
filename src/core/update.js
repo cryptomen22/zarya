@@ -78,5 +78,5 @@ function iM(i) {
     (Pe = null), (A.swing = 0), Yt("dead");
     return;
   }
-  dr - A1 > 8 && an();
+  dr - A1 > 8 && scheduleWorldSave();
 }

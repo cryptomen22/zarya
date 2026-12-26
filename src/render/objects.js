@@ -106,14 +106,14 @@ function q0() {
   }
   function o(a, c) {
     if (!c) return s(), i ? ((i = 0), !0) : !1;
-    if (a <= 0 || a > 350) return s(), !1;
-    if (((e += Math.min(a, 90)), t++, e < 800 || t < 10)) return !1;
+    if (!Number.isFinite(a) || a <= 0) return s(), !1;
+    if (((e += Math.min(a, 120)), t++, e < 640 || t < 6)) return !1;
     let h = e / t;
     return (
       (e = t = 0),
       (r = h > 36 ? r + 1 : 0),
       (n = h < 22 ? n + 1 : 0),
-      r >= 2 && i < 2 ? (i++, s(), !0) : n >= 7 && i > 0 ? (i--, s(), !0) : !1
+      (h > 70 || r >= 2) && i < 3 ? (i++, s(), !0) : n >= 7 && i > 0 ? (i--, s(), !0) : !1
     );
   }
   return {
@@ -127,5 +127,5 @@ function q0() {
 function L0(i, e, t, n, r) {
   let s = [0.86, 1.1, 1.75][i],
     o = [335e3, 53e4, 125e4][i];
-  return Math.min(r, s, Math.sqrt(o / Math.max(1, t * n))) * [1, 0.86, 0.73][e];
+  return Math.min(r, s, Math.sqrt(o / Math.max(1, t * n))) * [1, 0.86, 0.73, 0.6][e];
 }

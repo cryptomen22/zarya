@@ -130,7 +130,7 @@ function o1(i, e, t, n) {
       C = "";
     }
     y(P, E.quality);
-    let D = Math.max(0, (E.plants ?? E.quality) - (Z === 2 ? 1 : 0)),
+    let D = Math.max(0, (E.plants ?? E.quality) - Math.max(0, Z - 1)),
       ue = [24, 35, 63][D],
       se = [],
       oe = D + ":";
@@ -146,9 +146,14 @@ function o1(i, e, t, n) {
         (ce.d = nt(ce.i * dt + 12 - G, ce.j * dt + 12 - k)),
           ce.d > ue + 24 && (ce.patch = null);
       ge.sort((ce, X) => ce.d - X.d);
+      let patchBudget = B ? Infinity : 1;
       let Ie = [2200, 4200, 12500][D];
       for (let ce of ge) {
         if (ce.d > ue) continue;
+        if (!ce.patch && patchBudget-- <= 0) {
+          C = ""; // Finish the visible patches over subsequent frames.
+          continue;
+        }
         let X = (ce.patch ||= s1(ce.i, ce.j, ce.data, T));
         for (let Fe = 0; Fe < 2; Fe++) {
           let Me = S[Fe],
@@ -190,7 +195,7 @@ function o1(i, e, t, n) {
               (X.needsUpdate = !0));
     }
     for (let ge of v.values())
-      if (ge.d < ue + 6 && !ge.patch) {
+      if (C && ge.d < ue + 6 && !ge.patch) {
         ge.patch = s1(ge.i, ge.j, ge.data, T);
         break;
       }

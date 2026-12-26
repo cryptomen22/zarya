@@ -269,10 +269,12 @@ async function f1(i, e, t) {
   let te = new ni(Y, new Qt({ vertexColors: !0, side: zt }), 2100);
   (te.frustumCulled = !1), r.add(te);
   let fe = [],
-    me = new ni(new hs(1), new Qt(), 140);
+    me = new ni(new hs(1, 6, 4), new Qt(), 140);
+  me.setColorAt(0, new dn(0xffffff));
   (me.frustumCulled = !1), r.add(me);
   function de(J) {
-    for (let le = 0; le < 11; le++)
+    const chips = [6, 9, 11][Math.max(0, e.quality - g.level)];
+    for (let le = 0; le < chips && fe.length < 60; le++)
       fe.push({
         x: J.x,
         y: J.y + 0.8,
@@ -369,7 +371,7 @@ async function f1(i, e, t) {
       })),
       ie)
     )
-      for (let xe = 0; xe < 72; xe++) {
+      for (let xe = 0; xe < [28, 48, 72][Math.max(0, e.quality - g.level)]; xe++) {
         let gt = m.position.x,
           Ve = m.position.z;
         (gt += ((xe * 17 - (gt % 28) + 42) % 28) - 14 + pe(J + xe)),
@@ -385,7 +387,10 @@ async function f1(i, e, t) {
           );
       }
     for (let xe of [me, te])
-      (xe.instanceMatrix.needsUpdate = !0),
+      if (xe.count)
+        (xe.instanceMatrix.clearUpdateRanges(),
+        xe.instanceMatrix.addUpdateRange(0, xe.count * 16),
+        xe.instanceMatrix.needsUpdate = !0),
         xe.instanceColor &&
           xe.count &&
           (xe.instanceColor.clearUpdateRanges(),
@@ -658,7 +663,7 @@ async function f1(i, e, t) {
         continue;
       let gr =
           bn &&
-          Be > (ye ? 850 : pref.trees ** 2 || [144, 324, 1600][e.quality]),
+          Be > (ye ? 850 : pref.trees ** 2 || [144, 324, 1600][Math.max(0, e.quality - g.level)]),
         W = Ie[ae.data?.loft ? "Loft" : ae.type + (gr ? "Far" : "")];
       Y0(ae, W, J, le, Be, !Ve && !xe && !ye && ie.target === ae),
         vl(ce, ae),

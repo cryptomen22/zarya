@@ -19,8 +19,18 @@ function w0(i, e, t, n, r) {
     let v = [];
     for (let b = R; b < M; b++) {
       if (b === 27 && R !== 27) continue;
-      let C = i.slots[b],
-        V = u(
+      let C = i.slots[b];
+      const previous = T && x.children[b];
+      const key = T && [C, i.counts[C], i.selected === b, i.levels[C]].join("/");
+      if (previous && previous.dataset.state === key) {
+        const wear = previous.querySelector(".wearBar");
+        if (wear) {
+          const width = 0.8 * i.wear[C] + "%";
+          if (wear.style.width !== width) wear.style.width = width;
+        }
+        if (!!wear === (C && i.wear[C] != null ? true : false)) continue;
+      }
+      let V = u(
           Zh(C, i.counts[C]),
           "slot" +
             (i.selected === b ? " equipped" : "") +
@@ -35,9 +45,14 @@ function w0(i, e, t, n, r) {
           (q.style.width = 0.8 * i.wear[C] + "%"),
           V.append(q);
       }
-      T && (V.onclick = () => t(b, !0)), v.push(V);
+      if (T) {
+        V.dataset.state = key;
+        V.onclick = () => t(b, !0);
+        if (previous) previous.replaceWith(V);
+        else x.append(V);
+      } else v.push(V);
     }
-    x.replaceChildren(...v);
+    if (!T) x.replaceChildren(...v);
   }
   function d() {
     f(K("hotbar"), 0, 9, !0);
