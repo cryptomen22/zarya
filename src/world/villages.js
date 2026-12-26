@@ -683,6 +683,7 @@ function om({ p: i, w: e, s: t, bag: n, plus: r, earn: s, banner: o }) {
 }
 function ku(i, e, t, n, r = !1) {
   let [s, o] = Gn(i, e, t);
+  if (Math.abs(s) > 4 + n || Math.abs(o) > 4 + n) return false;
   return (r && i.data.loft && s > 0.68 - n && o < -0.4 + n) ||
     (i.data.porch &&
       Math.abs(Math.abs(s) - 1.84) < 0.108 + n &&

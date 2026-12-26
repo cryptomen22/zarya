@@ -24,12 +24,17 @@ function tm(i) {
     }),
     y = () => 24 * (e.day - 1) + e.hour,
     m = () => [Math.round(e.x / 16) * 16, Math.round(e.z / 16) * 16],
-    p = () => Ne(e.x, e.z) < Ye - 0.65,
+    p = () => !e.ice && Ne(e.x, e.z) < Ye - 0.65,
     S = [],
     I = { ...i, v: g, inv: d, clock: y, deep: p, spot: m, hooks: S },
     x = 0,
     R = null;
-  S.push(Qp(I)), S.push(Dp(I)), S.push(Hp(I)), S.push(Bp(I));
+  S.push(Qp(I)),
+    S.push(Dp(I)),
+    S.push(Hp(I)),
+    S.push(Bp(I)),
+    S.push(expedition(I));
+  climate(e);
   function M(L, U, G) {
     if (L !== 6) return S[L - 7].menu(U, G);
     U(
@@ -162,7 +167,7 @@ function tm(i) {
     );
   }
   function b(L, U, G) {
-    e.rain = (e.day + Math.floor(e.hour / 4)) % 4 === 0;
+    climate(e);
     let k = p();
     k || ((e.dive = !1), (g.boat = null)),
       (e.boat = g.boat),
@@ -170,7 +175,7 @@ function tm(i) {
       K("hud").classList.toggle("submerged", !!e.dive);
     let w = K("tension");
     if (
-      ((w.hidden = !G?.tug),
+      (w.hidden === !!G?.tug && (w.hidden = !G?.tug),
       G?.tug &&
         ((G.tension =
           0.5 - 0.5 * Va((U - G.tug) * (3.12 - 0.24 * n.levels.rod))),

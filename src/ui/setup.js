@@ -1,4 +1,5 @@
 function initializeInterface() {
+  installTouchLayout();
   setupControls();
   K("itemClose").onclick = () => K("detail").close();
   K("detail").onclick = (e) => {

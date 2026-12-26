@@ -121,46 +121,70 @@ var wu = new Float64Array(6400),
   Qr = 1 / 0,
   cm = [],
   hm = 0;
-function fm(i, e, t, n, r) {
-  if (e < hm && Math.abs(i.x - Dr) < 15 && Math.abs(i.z - Qr) < 15) return;
-  hm = e + 0.09;
-  let s = K("mini").getContext("2d");
-  if (Math.abs(i.x - Dr) >= 15 || Math.abs(i.z - Qr) >= 15) {
-    let l = Dr,
-      u = Qr;
-    (Dr = Math.round(i.x / 24) * 24), (Qr = Math.round(i.z / 24) * 24);
-    let f = Bl.getContext("2d"),
-      d = f.createImageData(80, 80),
-      g = 0,
-      y = (Dr - l) / 4,
-      m = (Qr - u) / 4;
-    for (let p = 0; p < 80; p++)
-      for (let S = 0; S < 80; S++) {
-        let I = Dr + (S - 40) * 4,
-          x = Qr + (p - 40) * 4,
-          R = (p + m) * 80 + S + y,
-          M = p * 80 + S,
-          T = S + y >= 0 && S + y < 80 && p + m >= 0 && p + m < 80,
-          v = (Ou[M] = T ? wu[R] : Mt(I, x)),
-          b = (Lu[M] = T ? qu[R] : v < Ye ? 5 : kn(I, x)),
-          C = um[b],
-          V = 4 * M,
-          q =
-            v < Ye
-              ? 1.23
-              : Math.min(
-                  1.32,
-                  Math.max(0.62, 0.91 + 0.008 * v + 0.055 * (g - v)),
-                );
-        g = v;
-        for (let L = 0; L < 3; L++) d.data[V + L] = C[L] * q;
-        d.data[V + 3] = 255;
-      }
-    ([wu, Ou] = [Ou, wu]),
-      ([qu, Lu] = [Lu, qu]),
-      f.putImageData(d, 0, 0),
-      (cm = [...tn, ...ba(Dr, Qr, 174)]);
+// Commit a complete minimap only after the offscreen buffer is ready.
+let radarJob = null;
+function* paintRadar(centerX, centerZ) {
+  let l = Dr,
+    u = Qr;
+
+  let f = Bl.getContext("2d"),
+    d = f.createImageData(80, 80),
+    g = 0,
+    y = (centerX - l) / 4,
+    m = (centerZ - u) / 4;
+  for (let p = 0; p < 80; p++) {
+    if (p % 2 === 0) yield;
+    for (let S = 0; S < 80; S++) {
+      let I = centerX + (S - 40) * 4,
+        x = centerZ + (p - 40) * 4,
+        R = (p + m) * 80 + S + y,
+        M = p * 80 + S,
+        T = S + y >= 0 && S + y < 80 && p + m >= 0 && p + m < 80,
+        v = (Ou[M] = T ? wu[R] : Mt(I, x)),
+        b = (Lu[M] = T ? qu[R] : v < Ye ? 5 : kn(I, x)),
+        C = um[b],
+        V = 4 * M,
+        q =
+          v < Ye
+            ? 1.23
+            : Math.min(
+                1.32,
+                Math.max(0.62, 0.91 + 0.008 * v + 0.055 * (g - v)),
+              );
+      g = v;
+      for (let L = 0; L < 3; L++) d.data[V + L] = C[L] * q;
+      d.data[V + 3] = 255;
+    }
   }
+  Dr = centerX;
+  Qr = centerZ;
+  ([wu, Ou] = [Ou, wu]),
+    ([qu, Lu] = [Lu, qu]),
+    f.putImageData(d, 0, 0),
+    (cm = [...tn, ...ba(Dr, Qr, 174)]);
+}
+function fm(i, e, t, n, r) {
+  if (!radarJob && (Math.abs(i.x - Dr) >= 15 || Math.abs(i.z - Qr) >= 15))
+    radarJob = paintRadar(Math.round(i.x / 24) * 24, Math.round(i.z / 24) * 24);
+  if (radarJob) {
+    const until = performance.now() + 1.3;
+    do {
+      if (radarJob.next().done) {
+        radarJob = null;
+        hm = 0;
+        break;
+      }
+    } while (performance.now() < until);
+  }
+  if (
+    !Number.isFinite(Dr) ||
+    e < hm ||
+    Math.abs(i.x - Dr) > 100 ||
+    Math.abs(i.z - Qr) > 100
+  )
+    return;
+  hm = e + 0.1;
+  let s = K("mini").getContext("2d");
   s.drawImage(
     Bl,
     (i.x - Dr) / 4 + 4,

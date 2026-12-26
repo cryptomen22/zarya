@@ -129,7 +129,7 @@ function o1(i, e, t, n) {
       for (let ge of v.values()) ge.patch = null;
       C = "";
     }
-    y(P, E.quality);
+    y(P, Math.max(0, E.quality - Z));
     let D = Math.max(0, (E.plants ?? E.quality) - Math.max(0, Z - 1)),
       ue = [24, 35, 63][D],
       se = [],

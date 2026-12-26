@@ -1,6 +1,7 @@
 function sp() {
   if (pr) return;
   if (Kt) return pa();
+  A.action = 1;
   let i = fa();
   if (An[i?.type] || i?.type === "Bench") return openShop(i.type, i);
   if (i?.type === "FarmGate") {
@@ -92,6 +93,7 @@ function sp() {
   be("Наведите прицел на предмет");
 }
 function U1() {
+  if (A.ice) return be(fieldText("Водоём замёрз", "The water is frozen"));
   if (Qe.wear.rod === 0) return be("Удочка сломана \xB7 ремонт в дневнике");
   if (sn) {
     (sn = et.valley.hook(sn, dr)), sn || (A.float = null);

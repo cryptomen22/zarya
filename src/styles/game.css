@@ -1769,3 +1769,15 @@ body.pc #hud #build{right:var(--x)}
 html[lang=ru] .englishHelp,html[lang=en] .russianHelp{display:none}
 .englishHelp strong{color:var(--gold)}
 #worlds #importRealm{width:100%;margin-top:8px;color:var(--gold);min-height:40px}#worlds .manageRealm [data-realm=export]{grid-column:1/-1;color:var(--gold)}
+#hud #hydration{position:absolute;left:var(--x);top:calc(var(--y) + clamp(70px,12vh,102px));width:auto;min-height:24px;height:auto;border-radius:9px;padding:5px 9px;font-size:clamp(11px,1.65vh,14px);color:#a8eaff;background:#102b37dc}
+#hud #hydration.danger{color:#ffb49e}
+#hud #perf{top:calc(var(--y) + clamp(100px,16vh,134px));font-size:10px}
+#arrangeKeys{width:100%;margin-top:9px}
+#layoutEditor{position:fixed;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;background:#122e32ee;color:#ffedcd;touch-action:none}
+#layoutEditor section{position:absolute;inset:0;background:linear-gradient(#8bbaa411 1px,transparent 1px),linear-gradient(90deg,#8bbaa411 1px,transparent 1px);background-size:5vw 5vw}
+#layoutEditor nav{position:absolute;top:6px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px;background:#0d2127;border-radius:14px;white-space:nowrap;font-size:13px}
+#layoutEditor nav button{font-size:13px;padding:6px 10px;min-height:34px}
+#layoutEditor section button{position:absolute;translate:-50% -50%;padding:4px;aspect-ratio:1;width:clamp(54px,13vh,84px);font-size:12px;white-space:normal;border-radius:50%;overflow-wrap:anywhere;touch-action:none}
+#layoutEditor section .joy{width:clamp(90px,24vh,146px)}
+#layoutEditor section .selected{outline:3px solid #ffca7a;z-index:1}
+#layoutEditor input{width:16vw;accent-color:#ffd392}

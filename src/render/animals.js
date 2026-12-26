@@ -211,7 +211,7 @@ function Y0(i, e, t, n, r, s) {
     let u = i.type === "Guardian" ? 0.18 : Ph[i.type][1] * i.s,
       f = Math.sin(i.heading) * u,
       d = Math.cos(i.heading) * u,
-      g = Ne(i.x + f, i.z + d) - Ne(i.x - f, i.z - d),
+      g = snowFloor(i.x + f, i.z + d) - snowFloor(i.x - f, i.z - d),
       y = i.type === "Guardian" ? 0.13 : 0.54;
     (i.slope = gi.clamp(-Math.atan2(g, 2 * u), -y, y)), (i.sampleAt = t + 0.09);
   }

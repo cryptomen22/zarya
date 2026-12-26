@@ -57,6 +57,24 @@ function Dp({
     }
   }
   function y(T, v) {
+    const plot = n.world.builds.find(
+      (b) => b.type === "Plot" && !b.data.irrigated && l(b) < 4,
+    );
+    if (plot)
+      T(
+        fieldText("Автополив грядки", "Plot irrigation"),
+        fieldText(
+          "1 осколок льда · ускоряет каждый посев на 2 часа",
+          "1 frost shard · saves 2 hours per crop",
+        ),
+        fieldText("Установить", "Install"),
+        () => {
+          i.expedition.shards--;
+          plot.data.irrigated = true;
+          h(20);
+        },
+        i.expedition.shards > 0,
+      );
     if (
       (T(
         "Хозяйство",
@@ -219,7 +237,7 @@ function Dp({
     }
   }
   function M(T, v) {
-    for (let b of n.nodes)
+    for (let b of n.world.builds)
       if (b.type === "Plot" && b.data?.crop) {
         let C = Eu.indexOf(b.data.crop),
           V = t() - b.data.planted;
@@ -243,7 +261,7 @@ function Dp({
         T(
           b.id,
           b.x,
-          Ne(b.x, b.z),
+          snowFloor(b.x, b.z),
           b.z,
           b.facing ?? b.a,
           b.baby ? 0.56 : 1,
@@ -327,8 +345,7 @@ function Qp({
       });
   }
   function I(M, T) {
-    (m = Math.floor((i.day - 1) / 4) % 4),
-      (i.season = m),
+    (m = i.season),
       (i.flash = i.rain && m !== 3 && T % 13 < 0.13),
       i.flash && !i.thunder && o("thunderRoll"),
       !!i.thunder !== i.flash &&
@@ -458,13 +475,13 @@ function Qp({
     }
     if (i.indoors || i.dive) return;
     let v = i.hour > 18 || i.hour < 6;
-    for (let b = 0; b < (i.rain ? 85 : 14); b++) {
+    for (let b = 0; b < (i.rain ? (i.fxTier === 0 ? 32 : 85) : 14); b++) {
       let C = i.x + Zl(b * 9) * 6,
         V = i.z + Vu(b * 3.3) * 6;
       i.rain
         ? M(
             m === 3 ? "Wing" : "Drop",
-            C,
+            C + i.wind * Zl(T + b),
             i.y + 7 - ((T * (m === 3 ? 1 : 10) + b * 0.77) % 8),
             V,
             0,
@@ -490,4 +507,4 @@ var { sin: ki, cos: Va, hypot: Y1, random: _p } = Math,
     "Плотва,Карась,Окунь,Лещ,Карп,Щука,Форель,Судак,Сом,Хариус,Налим,Стерлядь,Лунный угорь,Грозовой карп,Золотой таймень".split(
       ",",
     ),
-  em = ["Рыбалка", "Природа", "Ферма", "Легенды", "Ремёсла"];
+  em = ["Рыбалка", "Природа", "Ферма", "Легенды", "Ремёсла", "Сезоны"];

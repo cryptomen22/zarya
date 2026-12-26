@@ -112,3 +112,27 @@ var xu = (i) => i.type + "@" + i.x + "," + i.z,
     star: "starBar",
   },
   Cp = 5e3;
+
+function Zh(i, e = 0) {
+  return i
+    ? '<span class="art ' +
+        i +
+        '">' +
+        (mo(i) ||
+          Zi(
+            i.endsWith("Bar")
+              ? "ingot"
+              : {
+                  copper: "ore",
+                  iron: "ore",
+                  star: "ore",
+                  meal: "berry",
+                  meat: "food",
+                  roast: "food",
+                  planks: "Wall",
+                }[i] || i,
+          )) +
+        "</span>" +
+        (e ? "<b>" + e + "</b>" : "")
+    : "";
+}

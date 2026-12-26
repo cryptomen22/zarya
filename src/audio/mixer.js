@@ -260,6 +260,8 @@ function m1(i) {
         let P = a.getChannelData(0);
         for (let B = 0; B < P.length; B++) P[B] = Math.random() * 2 - 1;
         (s = b(75, 455)), (o = b(380, 2650));
+        for (const id of ["chop", "rock", "swing", "grass0", "hit", "get"])
+          if (Qf[id]) V(id);
       }
       if (e.state !== "running") {
         e.resume().catch(() => {});
@@ -307,7 +309,13 @@ function m1(i) {
       (O.onended = () => O.disconnect()),
       (z.free = ee + B + O.buffer.duration / P + 0.012);
   }
-  function L(w) {
+  function L(w, pan = 0, volume = 1) {
+    if (w === "timber") {
+      q("chop", volume * 0.86, 0.59, 0, t, pan);
+      q("grass0", volume * 0.76, 0.52, 0.07, t, pan);
+      q("rock", volume * 0.57, 0.66, 0.12, t, pan);
+      return;
+    }
     if (!e || i.muted || (!i.sfx && w !== "thunderRoll")) return;
     let E = e.currentTime;
     if (E - (I.get(w) ?? -1) < (w === "click" ? 0.07 : 0.045)) return;
@@ -382,7 +390,7 @@ function m1(i) {
     if (F >= g) {
       g = F + 0.36;
       let ee = 0;
-      if (P && !Z)
+      if (P && !Z && !P.ice)
         for (let [z, O] of [
           [0, 0],
           [4, 0],
@@ -395,7 +403,8 @@ function m1(i) {
       R(
         s,
         (Z ? 0.019 : 0.066 + 0.023 * Math.sin(F * 0.45)) *
-          (P?.y > 12 ? 1.35 : 1),
+          (P?.y > 12 ? 1.35 : 1) *
+          (Z ? 1 : (P?.wind ?? 1)),
         0.28,
       ),
         R(o, ee * (0.047 + 0.022 * Math.sin(F * 2.2)), 0.34);

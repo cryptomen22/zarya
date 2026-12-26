@@ -8,16 +8,27 @@ function lm(i, e) {
     for (let a of t) {
       let [c, h] = i.pad[a] || [0, 0],
         l = a === "joy" ? "max(-2vw," + c + "vw)" : "min(3vw," + c + "vw)";
-      (K(a).style.translate = l + " min(4vh," + h + "vh)"),
-        a === n.value && ((r.value = c), (s.value = h));
+      if (!pref.layout?.[a]) K(a).style.translate = l + " min(4vh," + h + "vh)";
+      a === n.value && ((r.value = c), (s.value = h));
     }
   }
   (n.onchange = o),
     (r.oninput = s.oninput =
       () => {
+        if (pref.layout?.[n.value]) {
+          delete pref.layout[n.value];
+          savePrefs();
+          for (const key of ["left", "top", "right", "bottom", "scale"])
+            K(n.value).style[key] = "";
+        }
         (i.pad[n.value] = [+r.value, +s.value]), o(), e();
       }),
     (K("padReset").onclick = () => {
+      delete pref.layout;
+      savePrefs();
+      for (const id of t)
+        for (const key of ["left", "top", "right", "bottom", "scale"])
+          K(id).style[key] = "";
       (i.pad = {}), o(), e();
     }),
     o();

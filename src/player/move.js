@@ -18,15 +18,17 @@ function nM(i) {
       A.snared && (a *= 0.14),
       A.crouch && (a *= 0.44),
       Pe && (a *= 0.35),
-      Ne(A.x, A.z) < Ye && (a = A.boat ? (A.boat === "Skiff" ? 8 : 5) : 2.05);
+      !A.ice &&
+        Ne(A.x, A.z) < Ye &&
+        (a = A.boat ? (A.boat === "Skiff" ? 8 : 5) : 2.05);
     let course = eyeStart?.yaw ?? A.yaw,
       d = (Ue(course) * n + pe(course) * r) / s,
       g = (Ue(course) * r - pe(course) * n) / s,
       y = A.x + d * a * i,
       m = A.z + g * a * i,
       p = (S, I) => {
-        let x = Ne(S, I),
-          R = Ne(A.x, A.z);
+        let x = snowFloor(S, I),
+          R = snowFloor(A.x, A.z);
         return (
           (x - R <= 1.88 * nt(S - A.x, I - A.z) + 0.002 ||
             (on && x <= A.y + 0.09)) &&
@@ -43,7 +45,7 @@ function nM(i) {
     }
   }
   A.travel += nt(A.x - e, A.z - t);
-  let h = Ne(A.x, A.z);
+  let h = snowFloor(A.x, A.z);
   (A.swim || A.boat) &&
     (h = Xt(h, Ye + (A.boat ? 0.2 : A.dive ? -3.8 : -1.13))),
     (A.support = null);
@@ -81,8 +83,10 @@ function nM(i) {
       : Mu(A.x, A.z) || A.support !== null
         ? "wood"
         : h < Ye + 0.035
-          ? "water"
-          : kn(A.x, A.z) === 4
+          ? A.ice
+            ? "snow"
+            : "water"
+          : A.ice || kn(A.x, A.z) === 4
             ? "snow"
             : (tt(A.x - 18) < 4 && A.z < 0 && A.z > -14) ||
                 au("Stone", 1.72) ||
@@ -122,7 +126,12 @@ function nM(i) {
             A.energy -
               (A.mount ? 5 : 13) * i * (1 - 0.15 * (et.s.skills.vigor || 0)),
           ))
-        : !on && !Pe && (A.energy = Un(100, A.energy + i * 17)),
+        : !on &&
+          !Pe &&
+          (A.energy = Un(
+            100,
+            A.energy + i * (et.valley.v.expedition.sick ? 8 : 17),
+          )),
     c &&
       !on &&
       (($f -= i),

@@ -10,6 +10,8 @@ async function sM() {
     K("world").addEventListener("webglcontextrestored", () =>
       location.reload(),
     );
+  let worstFrame = 0,
+    stalls = 0;
   let n = performance.now(),
     r = 0,
     s = 0;
@@ -38,6 +40,12 @@ async function sM() {
         pref.limit ? Math.max(16.67, a - i - 1000 / pref.limit + 16.67) : a - i,
         !Zt && !Ke && !document.hidden,
       );
+    if (ft.meter && !Ke && !Zt && i) {
+      worstFrame = Math.max(worstFrame, a - i);
+      if (a - i > 100) stalls++;
+    } else {
+      worstFrame = stalls = 0;
+    }
     let c = fn((a - i) * 0.001, 0, 0.1);
     if (((i = a), Ke === "studio")) Nl.draw(e, t), (t = !1);
     else if (!(Zt && !Ke && !K("wallpaper").hidden)) {
@@ -66,7 +74,11 @@ async function sM() {
                 Je.stats().chunks +
                 " ч. \xB7 " +
                 Math.round(Je.renderer.getPixelRatio() * 100) +
-                "%"),
+                "% · " +
+                Math.round(worstFrame) +
+                " ms · >100 ms × " +
+                stalls),
+              (worstFrame = 0),
               (r = s = 0),
               (n = a)));
       }

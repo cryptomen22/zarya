@@ -16,6 +16,9 @@
   "ui/map",
   "world/landmarks",
   "vendor/three-runtime",
+  "render/atmosphere",
+  "world/wildlife",
+  "world/seasons",
   "ui/backpack",
   "render/objects",
   "render/animals",
@@ -44,5 +47,6 @@
   "ui/stations",
   "ui/setup",
   "ui/item-details",
+  "ui/touch-layout",
   "core/start"
 ]

@@ -86,7 +86,10 @@ function am({
         ? t.wear[k] <= 10 &&
           v(De[k] + " \xB7 прочность " + Math.ceil(t.wear[k]) + "%")
         : v(De[k] + " \xB7 нужен ремонт"),
-      w || r());
+      w ||
+        (k === "axe" || k === "pick" || k === "sword"
+          ? (ma.bar(), scheduleWorldSave())
+          : r()));
   }
   function V() {
     (d.shield = !!f.shield),
@@ -103,6 +106,8 @@ function am({
     let P = w
       ? 37
       : 36.6 -
+        (i.ice ? (d.valley?.expedition?.coat ? 0 : 3.2) : 0) -
+        (i.rain ? 0.9 : 0) -
         (E ? 3.8 : 0) -
         Ir(i.x, i.z) * 2.8 -
         (i.y < Ye ? 1.8 : 0) +
@@ -115,7 +120,7 @@ function am({
         ((F.age = 0),
         (F.s = 1),
         (F.name = F.name.split(" \xB7")[0] + " \xB7 спутник"));
-    for (let F of e.nodes)
+    for (let F of u.builds)
       F.type === "Plot" &&
         (F.ripe = F.data.planted != null && Nu(i) - F.data.planted >= 4);
     (i.battle = e.mobs.some(
@@ -187,6 +192,7 @@ function am({
             O && (oe.dataset.do = O),
             (oe.onclick = () => {
               let ge = ee();
+              i.action = 1;
               V(),
                 r(),
                 o(
@@ -246,6 +252,18 @@ function am({
         (O.onclick = z.onclick), ee.append(O);
       }
       k.append(ee),
+        E(
+          seasonLabel(i) + " · " + Math.ceil(d.valley.expedition.water) + "%",
+          fieldText(
+            "Вода, еда, одежда и экспедиции",
+            "Water, food, clothes and expeditions",
+          ),
+          fieldText("Сезоны", "Seasons"),
+          () => {
+            m = 11;
+            k.scrollTop = 0;
+          },
+        ),
         E(
           "Заказ \u2116 " + (d.quest + 1) + " \xB7 " + De[B] + " \xD7 " + F,
           "Отнесите купчихе в деревню. Награда \u2014 " +
@@ -388,6 +406,51 @@ function am({
         );
         let Z = F.data,
           ee = jr([F], i.x, i.z);
+        if (F.type === "Cabin" && !Z.cistern)
+          P(
+            fieldText("Бак для дождевой воды", "Rain collector"),
+            fieldText("Установить", "Install"),
+            { ironBar: 2, planks: 3 },
+            () => {
+              Z.cistern = true;
+              Z.reserve = 0;
+              M(20);
+            },
+          );
+        if (Z.cistern)
+          E(
+            fieldText("Бак у дома", "Rain collector") +
+              " · " +
+              Z.reserve +
+              "/6",
+            fieldText("Дождь пополняет запасы", "Rain replenishes the tank"),
+            fieldText("Наполнить флягу", "Refill flask"),
+            () => {
+              const log = d.valley.expedition,
+                take = Math.min(3 - log.flasks, Z.reserve);
+              Z.reserve -= take;
+              log.flasks += take;
+            },
+            Z.reserve > 0 && d.valley.expedition.flasks < 3,
+          );
+        if (F.type === "Table")
+          E(
+            fieldText("Обеденный стол", "Dining table"),
+            fieldText(
+              "Поставьте стол на настил. Обед за столом восстанавливает силы.",
+              "Snap to a deck. A seated meal restores energy.",
+            ),
+            fieldText("Пообедать", "Dine"),
+            () => {
+              f.meal--;
+              i.energy = 100;
+              i.food = Math.min(100, i.food + 45);
+              i.action = 1;
+              o("eat");
+              return true;
+            },
+            f.meal > 0 && S(F) < 2.6,
+          );
         if (F.type === "Cabin") {
           let [se, oe] = Gn(F, i.x, i.z);
           if (
@@ -577,7 +640,14 @@ function am({
             "Дождитесь окончания работы перед переносом.",
           );
         let j = F.type === "Deck" && u.builds.some((se) => Ll(F, se));
-        j && E("Настил занят", "Сначала снимите стены с края настила.");
+        j &&
+          E(
+            fieldText("Настил занят", "Deck occupied"),
+            fieldText(
+              "Сначала снимите стены и стол.",
+              "Remove walls and tables first.",
+            ),
+          );
         let D = !j && !O && !Z.hall && !ee && !z && !i.mount,
           ue = Z.hall
             ? "Ратушу нельзя перемещать или разбирать."
@@ -596,7 +666,9 @@ function am({
             "Разобрать",
             () => {
               for (let [se, oe] of Object.entries(Z.stash || {})) R(se, oe);
-              Z.porch && (R("planks", 5), R("wood", 2), R("torch", 2)),
+              Z.irrigated && d.valley.expedition.shards++,
+                Z.cistern && (R("ironBar", 2), R("planks", 3)),
+                Z.porch && (R("planks", 5), R("wood", 2), R("torch", 2)),
                 Z.workshop && (R("Bench"), R("planks", 2)),
                 Z.loft && (R("planks", 5), R("stone", 2)),
                 Z.furniture && (R("torch"), R("planks", 3)),

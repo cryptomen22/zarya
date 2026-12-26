@@ -61,6 +61,7 @@ function localizeTree(root) {
   while (walker.nextNode()) localizeNode(walker.currentNode);
 }
 const observerUI = new MutationObserver((changes) => {
+  if (!english()) return;
   for (const change of changes) {
     if (change.type === "childList") {
       for (const node of change.addedNodes)

@@ -1,6 +1,12 @@
+let nextAimCheck = 0;
 function rM() {
   let { warm: i, cold: e } = A;
-  su = Pe?.n || fa();
+  // Actions still pick immediately. Passive reticle queries run at up to 30 Hz.
+  if (Pe?.n) su = Pe.n;
+  else if (dr >= nextAimCheck || su?.dead || su?.hidden) {
+    nextAimCheck = dr + 1 / 30;
+    su = fa();
+  }
   let t = su;
   (A.target = t), (A.swing = Pe ? Pe.t / Pe.duration : 0);
   let n = Kt
@@ -28,7 +34,11 @@ function rM() {
     K("cross").classList.toggle("locked", !!t && !Kt),
     n !== I1 && ((K("hit").innerHTML = Zi(n)), (I1 = n));
   let r = Kt
-    ? ((Kt.type === "Deck" || gn(Kt.type) || Bi(Kt.type)) && lp().snapped
+    ? ((Kt.type === "Table" ||
+        Kt.type === "Deck" ||
+        gn(Kt.type) ||
+        Bi(Kt.type)) &&
+      lp().snapped
         ? "Стык \u2022 "
         : "Поставить \u2022 ") + jn[Kt.type][0]
     : t && !t.dead
@@ -62,7 +72,23 @@ function rM() {
     : s.hidden || (s.hidden = !0);
   for (let f of ["life", "food", "energy"]) {
     let d = f === "food" ? Math.ceil(A.food) : Math.round(A[f]);
-    K(f).style.setProperty("--p", d + "%");
+    const el = K(f);
+    if (el.lastPercent !== d) {
+      el.lastPercent = d;
+      el.style.setProperty("--p", d + "%");
+    }
+  }
+  const status = et.valley.v.expedition;
+  const text =
+    seasonLabel(A) +
+    " · " +
+    fieldText("Вода ", "Water ") +
+    Math.ceil(status.water) +
+    "%" +
+    (status.sick ? fieldText(" · Простуда", " · Cold") : "");
+  if (K("hydration").textContent !== text) {
+    K("hydration").textContent = text;
+    K("hydration").classList.toggle("danger", status.sick || status.water < 20);
   }
   let o =
       "День " +

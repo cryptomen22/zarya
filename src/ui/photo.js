@@ -439,17 +439,35 @@ function ql(i, e) {
 }
 var Ye = -1.45,
   Mu = (i, e) => Ht(i - 144) < 12.02 && Ht(e) < 1.34;
+// Terrain is immutable per seed. Validate both integer coordinates on ring wrap.
+const heightSamples = new Float64Array(128 * 128),
+  heightX = new Float64Array(128 * 128).fill(NaN),
+  heightZ = new Float64Array(128 * 128);
+let heightSeed;
+function latticeHeight(x, z) {
+  if (heightSeed !== Mn) {
+    heightX.fill(NaN);
+    heightSeed = Mn;
+  }
+  const index = (x & 127) + ((z & 127) << 7);
+  if (heightX[index] !== x || heightZ[index] !== z) {
+    heightSamples[index] = Mt(x, z);
+    heightX[index] = x;
+    heightZ[index] = z;
+  }
+  return heightSamples[index];
+}
 function Ne(i, e) {
   let t = Math.floor(i),
     n = Math.floor(e),
     r = i - t,
     s = e - n,
-    o = Mt(t + 1, n),
-    a = Mt(t, n + 1),
+    o = latticeHeight(t + 1, n),
+    a = latticeHeight(t, n + 1),
     c =
       r + s <= 1
-        ? Mt(t, n) * (1 - r - s) + o * r + a * s
-        : Mt(t + 1, n + 1) * (r + s - 1) + o * (1 - s) + a * (1 - r);
+        ? latticeHeight(t, n) * (1 - r - s) + o * r + a * s
+        : latticeHeight(t + 1, n + 1) * (r + s - 1) + o * (1 - s) + a * (1 - r);
   return Mu(i, e) ? yr(0.96, c) : c;
 }
 var Ji = (i, e, t) => i + (e - i) * t;
@@ -727,6 +745,23 @@ var gn = (i) => i === "Wall" || i === "WindowWall";
 function Zp(i, e, t, n, r, s) {
   let o = null,
     a = 0.84;
+  if (i === "Table") {
+    for (const deck of r) {
+      if (deck.type !== "Deck" || deck.dead) continue;
+      const gap = Cr(deck.x - e, deck.z - t);
+      if (gap < a) {
+        a = gap;
+        o = {
+          x: deck.x,
+          z: deck.z,
+          y: deck.y,
+          a: deck.a + (Math.round((n - deck.a) / (Math.PI / 2)) * Math.PI) / 2,
+          link: deck,
+        };
+      }
+    }
+    return o;
+  }
   if (i !== "Deck" && !gn(i)) return null;
   for (let c of r)
     if (!(c === s || c.type !== "Deck" || c.dead))
@@ -749,12 +784,23 @@ function Zp(i, e, t, n, r, s) {
   return o;
 }
 function Ll(i, e) {
+  if (i.type === "Deck" && e.type === "Table")
+    return Cr(i.x - e.x, i.z - e.z) < 0.01;
   if (i.type !== "Deck" || !gn(e.type)) return !1;
   let [t, n] = Gn(e, i.x, i.z);
   return $t(t) < 0.01 && $t($t(n) - 1) < 0.01 && $t(Aa(2 * (i.a - e.a))) < 0.01;
 }
 function Pp(i, e) {
   if ($t(i.y - e.y) > 0.025) return !1;
+  if (
+    (i.type === "Table" && gn(e.type)) ||
+    (e.type === "Table" && gn(i.type))
+  ) {
+    const table = i.type === "Table" ? i : e,
+      wall = i.type === "Table" ? e : i;
+    const [dx, dz] = Gn(wall, table.x, table.z);
+    return Math.abs(dx) < 0.01 && Math.abs(Math.abs(dz) - 1) < 0.01;
+  }
   if (gn(i.type) && gn(e.type)) {
     if (Cr(i.x - e.x, i.z - e.z) < 1.39) return !1;
     for (let t of [-1, 1])

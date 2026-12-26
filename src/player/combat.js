@@ -16,17 +16,20 @@ function pa() {
       let n = Kt.moving,
         r = _n?.id === "home" && n.x === _n.x && n.z === _n.z;
       n.type === "FarmGate" && (n.data.open = !1),
-        (gn(e.type) || e.type === "Deck") && (n.data.level = e.y),
+        (gn(e.type) || e.type === "Deck" || e.type === "Table") &&
+          (n.data.level = e.y),
         Object.assign(n, { x: e.x, y: e.y, z: e.z, a: e.a }),
         Je.world.touch(),
         r && lu(cu(n));
     } else
       Je.add(e.type, e.x, e.z, 1, e.a, {
         open: e.type !== "FarmGate",
-        level: gn(e.type) || e.type === "Deck" ? e.y : void 0,
+        level:
+          gn(e.type) || e.type === "Deck" || e.type === "Table" ? e.y : void 0,
       }),
         Kn[e.type]--,
         et.earn(8, e.type === "Cabin" ? "house" : null);
+    A.action = 1;
     Ki(),
       Pt("build"),
       (yi = !1),
@@ -87,6 +90,8 @@ function pa() {
       return (Ii = $n.findIndex((e) => e[0] === i.site.name)), Yt("atlas");
     if (i.type === "Chest") {
       let { loot: e, amount: t } = i.site;
+      if (i.site.dungeon) et.valley.v.expedition.shards++;
+      A.action = 1;
       return (
         Kn[e] && ["pick", "sword"].includes(e) && ((e = "ore"), (t = 4)),
         Je.world.harvest(i, A),
@@ -94,7 +99,15 @@ function pa() {
         (Kn[e] = (Kn[e] || 0) + t),
         Ki(),
         Pt("get"),
-        be("Сундук \u2022 " + De[e] + " \xD7 " + t)
+        be(
+          "Сундук \u2022 " +
+            De[e] +
+            " \xD7 " +
+            t +
+            (i.site.dungeon
+              ? fieldText(" · Осколок льда", " · Frost shard")
+              : ""),
+        )
       );
     }
     return i.type === "Deck" || i.type === "WindowWall"
@@ -190,7 +203,9 @@ function tM(i) {
         (et.s.skills.strength || 0) +
         (Pe.item === "sword" && et.s.legend ? 3 : 0)),
     Pe.item !== "bow" && et.wear(Pe.item, i.hp <= e),
-    !i.mob && (i.mineral || i.type === "Stone") && (i.integrity ??= i.hp),
+    !i.mob &&
+      (i.drop === "wood" || i.mineral || i.type === "Stone") &&
+      (i.integrity ??= i.hp),
     (i.hp -= e),
     (i.bump = 0.19),
     Pt(
@@ -231,11 +246,11 @@ function ms(i, e, t = 0.32) {
   if (
     (tt(i - 144) < 12 + t && tt(tt(e) - 1.34) < t + 0.09) ||
     jl(i, e, t) ||
-    ((t !== 0.32 || A.mount) && Ne(i, e) < Ye - 0.35) ||
+    (!A.ice && (t !== 0.32 || A.mount) && Ne(i, e) < Ye - 0.35) ||
     E1(i, e, t)
   )
     return !1;
-  for (let n of Je.nodes) {
+  for (let n of collisionCandidates(Je.world, i, e)) {
     if (n.type === "Cabin") {
       if (ku(n, i, e, t, A.up || !!A.mount)) return !1;
       continue;
@@ -290,4 +305,54 @@ function ms(i, e, t = 0.32) {
     }
   }
   return !0;
+}
+
+// Each static collider is registered in every 8 m cell its broad phase touches.
+// Moving actors stay separate so a step cannot invalidate the static grid.
+const collisionGrid = new Map(),
+  mobileColliders = [],
+  nearbyColliders = [];
+let collisionVersion = -1,
+  collisionRevision = -1,
+  collisionLength = -1;
+function collisionCandidates(world, x, z) {
+  if (
+    world.localVersion !== collisionVersion ||
+    world.revision !== collisionRevision ||
+    collisionLength !== world.local.length
+  ) {
+    collisionVersion = world.localVersion;
+    collisionRevision = world.revision;
+    collisionLength = world.local.length;
+    collisionGrid.clear();
+    mobileColliders.length = 0;
+    for (const b of world.local) {
+      if (b.mob || b.pet || b.npc) {
+        mobileColliders.push(b);
+        continue;
+      }
+      const radius = b.type === "Cabin" ? 7 : 3;
+      for (
+        let i = Math.floor((b.x - radius) / 8);
+        i <= Math.floor((b.x + radius) / 8);
+        i++
+      )
+        for (
+          let j = Math.floor((b.z - radius) / 8);
+          j <= Math.floor((b.z + radius) / 8);
+          j++
+        ) {
+          const key = i + "," + j;
+          if (!collisionGrid.has(key)) collisionGrid.set(key, []);
+          collisionGrid.get(key).push(b);
+        }
+    }
+  }
+  nearbyColliders.length = 0;
+  const list = collisionGrid.get(Math.floor(x / 8) + "," + Math.floor(z / 8));
+  if (list) nearbyColliders.push(...list);
+  for (const b of mobileColliders)
+    if (Math.abs(b.x - x) <= 3 && Math.abs(b.z - z) <= 3)
+      nearbyColliders.push(b);
+  return nearbyColliders;
 }

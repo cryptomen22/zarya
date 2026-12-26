@@ -58,7 +58,9 @@ async function f1(i, e, t) {
       ),
       (s.aspect = J / le),
       s.updateProjectionMatrix();
-    let ie = [0, 512, 1024, 2048][e.shadows],
+    let ie = [0, 512, 1024, 2048][
+        Math.max(0, e.shadows - Math.floor(g.level / 2))
+      ],
       ye = f.sun.shadow;
     (!ie || ie !== ye.mapSize.x) &&
       (ye.map?.dispose(), (ye.map = null), ie && ye.mapSize.set(ie, ie)),
@@ -196,8 +198,25 @@ async function f1(i, e, t) {
       (ie.frustumCulled = !1),
       (ie.castShadow = ie.receiveShadow = !J.endsWith("Far")),
       ie.instanceMatrix.setUsage(zi),
-      ["Stone", "Vein", "Ore"].includes(J) &&
-        ie.geometry.setAttribute("fracture", new Ai(new Float32Array(1e3), 1)),
+      [
+        "Stone",
+        "Vein",
+        "Ore",
+        "Fir",
+        "Spruce",
+        "Oak",
+        "Frost",
+        "Maple",
+        "FirFar",
+        "SpruceFar",
+        "OakFar",
+        "FrostFar",
+        "MapleFar",
+      ].includes(J) &&
+        ie.geometry.setAttribute(
+          "fracture",
+          new Ai(new Float32Array(ie.instanceMatrix.count), 1),
+        ),
       Jh(ie, J),
       (Ie[J] = ie),
       r.add(ie);
@@ -371,7 +390,11 @@ async function f1(i, e, t) {
       })),
       ie)
     )
-      for (let xe = 0; xe < [28, 48, 72][Math.max(0, e.quality - g.level)]; xe++) {
+      for (
+        let xe = 0;
+        xe < [28, 48, 72][Math.max(0, e.quality - g.level)];
+        xe++
+      ) {
         let gt = m.position.x,
           Ve = m.position.z;
         (gt += ((xe * 17 - (gt % 28) + 42) % 28) - 14 + pe(J + xe)),
@@ -390,12 +413,12 @@ async function f1(i, e, t) {
       if (xe.count)
         (xe.instanceMatrix.clearUpdateRanges(),
         xe.instanceMatrix.addUpdateRange(0, xe.count * 16),
-        xe.instanceMatrix.needsUpdate = !0),
-        xe.instanceColor &&
-          xe.count &&
-          (xe.instanceColor.clearUpdateRanges(),
-          xe.instanceColor.addUpdateRange(0, xe.count * 3),
-          (xe.instanceColor.needsUpdate = !0));
+        (xe.instanceMatrix.needsUpdate = !0)),
+          xe.instanceColor &&
+            xe.count &&
+            (xe.instanceColor.clearUpdateRanges(),
+            xe.instanceColor.addUpdateRange(0, xe.count * 3),
+            (xe.instanceColor.needsUpdate = !0));
   }
   let Ce = new It(
     void 0,
@@ -622,14 +645,17 @@ async function f1(i, e, t) {
           );
     for (let ae in ee) ee[ae].visible = !ye && !xe && ae === ie.item;
     !ye && !xe && ee[ie.item] && h.ArmR.rotateX(-0.62),
+      (ie.fxTier = Math.max(0, e.quality - g.level)),
+      (f.uniforms.iceCover.value = !ye && ie.ice ? 1 : 0),
+      (f.uniforms.gust.value = ye ? 1 : (ie.wind ?? 1)),
       f.update(J, oi, s, m.position, e, ye),
       ue.update(xt, qt, J, e, ke, ye, oi, g.level),
-      D(J, s.position, e.quality),
+      D(J, s.position, ie.fxTier, !ye && ie.ice && ie.rain && !ie.indoors),
       (Me.visible = !!e.shadows),
       (Me.count = 0),
       (!Ve || m.visible) && Oe(xt, Ne(xt, qt), qt, 0.61);
     for (let ae of Object.values(Ie)) ae.count = 0;
-    let ya = ye ? 99 : e.range;
+    let ya = ye ? 99 : Math.max(48, e.range * [1, 0.96, 0.86, 0.73][g.level]);
     U.intensity = 0;
     let mr = 144;
     for (let ae of O) {
@@ -663,17 +689,21 @@ async function f1(i, e, t) {
         continue;
       let gr =
           bn &&
-          Be > (ye ? 850 : pref.trees ** 2 || [144, 324, 1600][Math.max(0, e.quality - g.level)]),
+          Be >
+            (ye
+              ? 850
+              : pref.trees ** 2 ||
+                [144, 324, 1600][Math.max(0, e.quality - g.level)]),
         W = Ie[ae.data?.loft ? "Loft" : ae.type + (gr ? "Far" : "")];
       Y0(ae, W, J, le, Be, !Ve && !xe && !ye && ie.target === ae),
         vl(ce, ae),
-        ae.fall &&
-          ((ae.fall = Math.max(0, ae.fall - le)),
-          ce.rotation.set(0, ae.direction, (1 - ae.fall) ** 2 * 1.55, "YXZ"),
-          (ce.position.y -= 2.2 * (1 - ae.fall) ** 6)),
+        ae.fall && fallingTrunk(ae, ce, le, ie, de),
         bn &&
           !ae.fall &&
-          (ce.rotation.z += 0.014 * pe(1.75 * J + 0.27 * ae.x + 0.38 * ae.z)),
+          (ce.rotation.z +=
+            0.014 *
+            f.uniforms.gust.value *
+            pe(1.75 * J + 0.27 * ae.x + 0.38 * ae.z)),
         ce.scale.setScalar(ae.s),
         ce.updateMatrix(),
         !(W.count >= W.instanceMatrix.count) &&
@@ -780,7 +810,7 @@ async function f1(i, e, t) {
             ? 2
             : 0
           : +pref.reflect,
-        ue.nearWater,
+        ue.nearWater && !ie.ice,
       ),
       n.render(r, s),
       !ye && Xi && !xe && S.draw(n);
@@ -830,8 +860,8 @@ function Kb(i) {
   return (
     (r.frustumCulled = !1),
     i.add(r),
-    (s, o, a) => {
-      let c = Ir(o.x, o.z);
+    (s, o, a, blizzard) => {
+      let c = blizzard ? 1 : Ir(o.x, o.z);
       if (((r.visible = c > 0.08), !r.visible)) return;
       let h = [150, 340, 560][a];
       (r.material.opacity = 0.68 * c),
@@ -841,7 +871,7 @@ function Kb(i) {
         let u = (f) => f - 22 * Math.floor(f / 22) - 11;
         n.setXYZ(
           l,
-          u(l * 17.753 + s * 1.6 + pe(l * 6.45 + s) - o.x),
+          u(l * 17.753 + s * (blizzard ? 3.3 : 1.6) + pe(l * 6.45 + s) - o.x),
           u(l * 69.2 - s * (1.6 + (l % 7) * 0.18) - o.y),
           u(l * 8.756 + Ue(s + l) - o.z),
         );
@@ -849,4 +879,43 @@ function Kb(i) {
       (n.needsUpdate = !0), r.position.copy(o);
     }
   );
+}
+
+// A hinged trunk accelerates under gravity, then rebounds against the slope.
+function fallingTrunk(tree, obj, dt, player, burst) {
+  const yaw = tree.direction;
+  if (tree.fall === 1) {
+    tree.velocity = 0.6;
+    tree.angle = 0;
+    tree.impact = false;
+    const reach = 3.4 * tree.s;
+    const surface = snowFloor(
+      tree.x - Math.cos(yaw) * reach,
+      tree.z + Math.sin(yaw) * reach,
+    );
+    tree.stopAngle = fn(
+      Math.PI / 2 - Math.atan2(surface - tree.y, reach),
+      1.05,
+      1.78,
+    );
+  }
+  tree.fall = Math.max(0, tree.fall - dt * 0.62);
+  tree.velocity += dt * (1.7 + 6 * Math.sin(tree.angle));
+  tree.angle += tree.velocity * dt;
+  if (tree.angle >= tree.stopAngle) {
+    tree.angle = tree.stopAngle;
+    tree.velocity *= -0.17;
+    if (!tree.impact) {
+      tree.impact = true;
+      const dx = tree.x - player.x,
+        dz = tree.z - player.z;
+      const pan =
+        (dx * Math.cos(player.yaw) - dz * Math.sin(player.yaw)) /
+        Math.max(1, Math.hypot(dx, dz));
+      if (tree.fall > 0) Pt("timber", pan, 1 / (1 + 0.09 * Math.hypot(dx, dz)));
+      burst(tree);
+    }
+  }
+  obj.rotation.set(0, yaw, tree.angle, "YXZ");
+  obj.position.y -= Math.max(0, 1 - 5 * tree.fall) ** 2 * 2;
 }

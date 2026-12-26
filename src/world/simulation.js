@@ -1,4 +1,5 @@
 function X0(i) {
+  let localVersion = 0;
   let e = [],
     t = [],
     n = i.gone || [];
@@ -221,7 +222,7 @@ function X0(i) {
     let k = r(C, V, q, L, U, !0);
     return (
       (k.data = typeof G == "object" && G ? G : {}),
-      ["Deck", "Wall", "WindowWall"].includes(C) &&
+      ["Deck", "Wall", "WindowWall", "Table"].includes(C) &&
         Number.isFinite(k.data.level) &&
         (k.y = k.data.level),
       C === "Cabin" && (k.y = Ea(k).y),
@@ -300,7 +301,7 @@ function X0(i) {
           count: Ie,
           id: ce,
           dead: l.has(ce),
-          site: z ? { loot: z, amount: O } : null,
+          site: z ? { loot: z, amount: O, dungeon: G.kind === 3 } : null,
           landmark: !0,
         });
       }
@@ -537,6 +538,7 @@ function X0(i) {
       )
     )
       return;
+    localVersion++;
     a.length = 0;
     for (let L of o)
       Math.abs(L.x - C) < 36 && Math.abs(L.z - V) < 36 && a.push(L);
@@ -547,7 +549,7 @@ function X0(i) {
       (!C.hostile || C.boss || C.keeper) && l.add(C.id),
       C.drop === "wood" &&
         ((C.fall = 1),
-        (C.direction = Math.atan2(C.x - V.x, C.z - V.z) + Math.PI / 2));
+        (C.direction = Math.atan2(C.x - V.x, C.z - V.z) - Math.PI / 2));
   }
   function v() {
     for (let C of l)
@@ -564,6 +566,9 @@ function X0(i) {
     };
   }
   return {
+    get localVersion() {
+      return localVersion;
+    },
     get revision() {
       return g;
     },

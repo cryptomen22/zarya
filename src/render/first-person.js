@@ -124,6 +124,7 @@ function K0(i, e, t, n, r) {
         vl(k, oe),
         k.scale.setScalar(oe.s),
         k.updateMatrixWorld(!0);
+      if (!k.geometry.boundingBox) k.geometry.computeBoundingBox();
       let ge = G.intersectObject(k, !1)[0];
       if (oe.type === "Cabin") {
         let Ie = "";
@@ -304,7 +305,9 @@ function K0(i, e, t, n, r) {
       (a.rotation.z = 0.29)),
       O.action &&
         ((a.rotation.x += 1.1 * pe(Vt * O.action)),
-        (a.position.y += 0.15 * pe(Vt * O.action))),
+        ((a.position.y += 0.15 * pe(Vt * O.action)),
+        (a.position.z -= 0.18 * pe(Vt * O.action)),
+        (a.rotation.z += 0.22 * pe(2 * Vt * O.action)))),
       d.position
         .set(0.072, -0.049, 0.075)
         .applyQuaternion(a.quaternion)

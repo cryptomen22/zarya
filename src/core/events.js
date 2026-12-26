@@ -205,6 +205,12 @@ function eM() {
         (A.up = !1),
         (A.mount = null),
         (et.s.temp = 36.6),
+        Object.assign(et.valley.v.expedition, {
+          water: 100,
+          flasks: 2,
+          sick: false,
+          chill: 0,
+        }),
         (sn = null),
         Fl(),
         Je.arrive(A),
@@ -317,6 +323,7 @@ function eM() {
           return;
         }
         if (!Zt) {
+          if (a.code === "KeyH" && !Ke) return et.open(11);
           if (a.code === "KeyP" && (!Ke || Ke === "paused" || Ke === "studio"))
             return Ke === "studio" ? Nl.back() : Yt("studio");
           if (Ke === "studio" && a.code === "Space") {
@@ -415,7 +422,7 @@ function lp() {
     !on &&
     nt(n + 7, r - 10) > e + 0.65;
   if (c) h = h && s >= c.hi + 0.03 && s - c.lo < 0.56;
-  else
+  else if (!(a && i === "Table"))
     for (let l = 0; l < 8; l++)
       tt(s - Ne(n + e * pe((l * Vt) / 4), r + e * Ue((l * Vt) / 4))) > 0.4 &&
         (h = !1);
@@ -529,7 +536,7 @@ function fa() {
   return e;
 }
 function Fl() {
-  A.day++, Je.world.morning();
+  A.day++, climate(A), Je.world.morning();
 }
 var pr;
 function V1(i) {
