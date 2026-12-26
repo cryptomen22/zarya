@@ -33,7 +33,8 @@ function tm(i) {
     S.push(Dp(I)),
     S.push(Hp(I)),
     S.push(Bp(I)),
-    S.push(expedition(I));
+    S.push(expedition(I)),
+    S.push(createHunts(I));
   climate(e);
   function M(L, U, G) {
     if (L !== 6) return S[L - 7].menu(U, G);

@@ -1,4 +1,8 @@
 function X0(i) {
+  // Hunt actors use separate rigs but share local targeting and combat lists.
+  const hunts = [],
+    shots = [],
+    frost = [];
   let localVersion = 0;
   let e = [],
     t = [],
@@ -527,6 +531,7 @@ function X0(i) {
         for (let U of L.objects) U.type === "Fire" && t.push(U);
       }
       for (let L of o) L.mob && c.push(L);
+      c.push(...hunts);
     } else if (
       nt(x - C, R - V) < 2 &&
       !c.some(
@@ -542,6 +547,7 @@ function X0(i) {
     a.length = 0;
     for (let L of o)
       Math.abs(L.x - C) < 36 && Math.abs(L.z - V) < 36 && a.push(L);
+    a.push(...hunts);
     (x = C), (R = V);
   }
   function T(C, V) {
@@ -575,6 +581,9 @@ function X0(i) {
     touch() {
       g++;
     },
+    hunts,
+    shots,
+    frost,
     pets: s,
     companion: p,
     remove: m,

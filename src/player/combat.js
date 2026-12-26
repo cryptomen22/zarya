@@ -222,6 +222,26 @@ function tM(i) {
     Je.burst(i),
     i.hp <= 0)
   ) {
+    if (i.hunt) {
+      i.dead = true;
+      if (!i.summon) {
+        for (const hook of et.valley.hooks) hook.kill?.(i);
+        et.town.victory();
+        Kn[i.drop] = (Kn[i.drop] || 0) + i.count;
+        et.earn(i.boss ? 70 : 18, i.boss ? "boss" : "victory");
+        be(
+          fieldText(...huntKinds[i.type].loot) +
+            " · +" +
+            i.count +
+            " " +
+            De[i.drop],
+          2800,
+        );
+        Pt(i.boss ? "reward" : "get");
+      }
+      Ki();
+      return;
+    }
     Je.world.harvest(i, A);
     for (let r of et.valley.hooks) r.kill?.(i);
     i.hostile && et.town.victory();
@@ -242,7 +262,7 @@ function tM(i) {
       Pt("get");
   }
 }
-function ms(i, e, t = 0.32) {
+function ms(i, e, t = 0.32, actor = null) {
   if (
     (tt(i - 144) < 12 + t && tt(tt(e) - 1.34) < t + 0.09) ||
     jl(i, e, t) ||
@@ -251,6 +271,7 @@ function ms(i, e, t = 0.32) {
   )
     return !1;
   for (let n of collisionCandidates(Je.world, i, e)) {
+    if (n === actor) continue;
     if (n.type === "Cabin") {
       if (ku(n, i, e, t, A.up || !!A.mount)) return !1;
       continue;

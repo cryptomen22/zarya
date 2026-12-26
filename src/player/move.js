@@ -15,6 +15,7 @@ function nM(i) {
     ms(d, A.z) && (A.x = d), ms(A.x, g) && (A.z = g);
   } else if (s > 0.1) {
     A.haste && (a *= 1.3),
+      A.frozen && (a *= .52),
       A.snared && (a *= 0.14),
       A.crouch && (a *= 0.44),
       Pe && (a *= 0.35),

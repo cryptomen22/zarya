@@ -124,18 +124,28 @@ function am({
       F.type === "Plot" &&
         (F.ripe = F.data.planted != null && Nu(i) - F.data.planted >= 4);
     (i.battle = e.mobs.some(
-      (F) => F.hostile && !F.hidden && !F.dead && S(F) < 15,
+      (F) =>
+        F.hostile && (!F.hunt || F.awake) && !F.hidden && !F.dead && S(F) < 15,
     )),
       K("dodge").hidden === i.battle && (K("dodge").hidden = !i.battle);
     let B = e.mobs.find((F) => F.boss && !F.dead && S(F) < 22);
-    K("chief").hidden === !!B && (K("chief").hidden = !B),
-      B &&
-        ((K("chief").textContent =
-          B.name + "  \xB7  " + Math.ceil(B.hp) + " / " + B.maxHP),
-        K("chief").style.setProperty(
+    const chief = K("chief");
+    if (chief.hidden === !!B) chief.hidden = !B;
+    if (B) {
+      const phase =
+        B.type === "eclipse" ? " " + ["", "I", "II", "III"][B.phase] : "";
+      const name = B.hunt
+        ? fieldText(...huntKinds[B.type].title)
+        : translate(B.name);
+      const text = name + phase + " · " + Math.ceil(B.hp) + " / " + B.maxHP;
+      if (chief.textContent !== text) {
+        chief.textContent = text;
+        chief.style.setProperty(
           "--hp",
           Math.ceil((100 * B.hp) / B.maxHP) + "%",
-        ));
+        );
+      }
+    }
   }
   function L(k = 0, w = null, E = !1) {
     (y = E),

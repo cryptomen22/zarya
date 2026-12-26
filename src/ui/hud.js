@@ -49,7 +49,7 @@ function rM() {
             ? "Закрыть калитку"
             : "Открыть калитку"
           : t.name +
-            (t.hp > 1
+            (t.hp > 1 && (!t.hunt || t.awake)
               ? "  \xB7  " + Math.ceil(t.hp)
               : t.type === "Tent" && uo()
                 ? "  \xB7  Спать"
@@ -78,6 +78,7 @@ function rM() {
       el.style.setProperty("--p", d + "%");
     }
   }
+  K("hud").classList.toggle("frostbite", !!A.frozen);
   const status = et.valley.v.expedition;
   const text =
     seasonLabel(A) +

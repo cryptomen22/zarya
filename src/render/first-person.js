@@ -116,6 +116,17 @@ function K0(i, e, t, n, r) {
         Math.abs(oe.z - O.z) > D + 3
       )
         continue;
+      if (oe.hunt) {
+        if (oe.figure) {
+          oe.figure.updateMatrixWorld(true);
+          const hit = G.intersectObject(oe.figure, true)[0];
+          if (hit && hit.distance <= G.far) {
+            G.far = hit.distance;
+            ue = oe;
+          }
+        }
+        continue;
+      }
       (k.geometry =
         oe.type === "FarmGate"
           ? q

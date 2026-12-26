@@ -323,6 +323,7 @@ function eM() {
           return;
         }
         if (!Zt) {
+          if (a.code === "KeyN" && !Ke) return fr(), et.open(12);
           if (a.code === "KeyH" && !Ke) return et.open(11);
           if (a.code === "KeyP" && (!Ke || Ke === "paused" || Ke === "studio"))
             return Ke === "studio" ? Nl.back() : Yt("studio");
