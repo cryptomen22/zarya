@@ -162,6 +162,7 @@ async function f1(i, e, t) {
       (ee[J] = ye);
   }
   let z = X0(t),
+    drawHunts = huntRenderer(r, h, z),
     O = z.visible,
     j = z.fires,
     D = Kb(r),
@@ -812,6 +813,7 @@ async function f1(i, e, t) {
           : +pref.reflect,
         ue.nearWater && !ie.ice,
       ),
+      drawHunts(J, ye),
       n.render(r, s),
       !ye && Xi && !xe && S.draw(n);
   }

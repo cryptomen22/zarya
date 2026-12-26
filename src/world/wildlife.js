@@ -4,6 +4,7 @@ function G0(i, e, t, n, r) {
     let h = (l, u) => i.fires.some((f) => nt(f.x - l, f.z - u) < 5);
     s = Math.max(0, s - a);
     for (let l of i.mobs) {
+      if (l.hunt) continue;
       (l.moving = !1), (l.speed = 0);
       let u = e.x - l.x,
         f = e.z - l.z,

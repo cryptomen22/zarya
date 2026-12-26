@@ -20,7 +20,8 @@ function Hp({
   let f = (t.trophies ??= {}),
     d = 0;
   function g(S) {
-    S.boss &&
+    !S.hunt &&
+      S.boss &&
       ((f[S.name] = 1),
       Object.keys(Au).every((I) => f[Au[I]]) &&
         !t.relic &&
@@ -113,7 +114,8 @@ function Hp({
       l(x) < 30 &&
       S("Spikes", x.x, Ne(x.x, x.z + 7), x.z + 7, 0, 1);
     for (let R of r.mobs)
-      R.boss &&
+      !R.hunt &&
+        R.boss &&
         !R.dead &&
         l(R) < 30 &&
         S(

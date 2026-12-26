@@ -12,8 +12,7 @@ function Dp({
   distance: l,
   wear: u,
 }) {
-  let f = (i.herd ??= []),
-    d = 0;
+  let f = (i.herd ??= []);
   function g(T, v, b, C) {
     if (T.planted == null) {
       if (
@@ -130,7 +129,8 @@ function Dp({
         !q && !b.baby,
       );
     }
-    if (o("Trader", 8) || d) {
+    const campTrade = r.hour >= 9 && r.hour < 15 && o("Fire", 4);
+    if (o("Trader", 8) || campTrade) {
       let b = Eu[r.day % 8];
       i.order !== r.day &&
         v(
@@ -164,8 +164,11 @@ function Dp({
         });
     } else
       T(
-        "Странствующий купец",
-        "Встречается у вашего костра с 9 до 15 часов. Заказы и наём доступны также у купчихи.",
+        fieldText("Торговля в лагере", "Camp trade"),
+        fieldText(
+          "Заказы и наём доступны у костра с 9 до 15 часов или у купчихи в деревне.",
+          "Orders and hiring are available at a fire from 9 to 15 or at the village merchant.",
+        ),
       );
   }
   let m = 0,
@@ -224,11 +227,7 @@ function Dp({
     (T.x = C), (T.z = V);
   }
   function R(T) {
-    (d =
-      r.hour >= 9 &&
-      r.hour < 15 &&
-      n.fires.find((v) => Math.hypot(r.x - v.x - 1.5, r.z - v.z) < 4)),
-      i.farmer && (p -= T) <= 0 && ((p = 5), I());
+    i.farmer && (p -= T) <= 0 && ((p = 5), I());
     for (let [v, b] of f.entries())
       b.baby && t() - b.last >= 12 && (b.baby = !1), l(b) < 30 && x(b, v, T);
     if (i.hire && (m -= T) < 0) {
@@ -285,17 +284,7 @@ function Dp({
         0.25 + 0.2 * Math.sin(v * 3),
       );
     }
-    if (
-      (d &&
-        T(
-          "Trader",
-          d.x + 1.5,
-          Ne(d.x + 1.5, d.z),
-          d.z,
-          Math.atan2(r.x - d.x - 1.5, r.z - d.z),
-        ),
-      i.hire && !r.swim && !r.indoors && !r.boat)
-    ) {
+    if (i.hire && !r.swim && !r.indoors && !r.boat) {
       let b = r.x + 1.5 * Math.cos(r.yaw),
         C = r.z - 1.5 * Math.sin(r.yaw);
       T("Smith", b, Ne(b, C), C, r.yaw + Math.PI, 1, Math.max(0, m - 1));
@@ -325,6 +314,7 @@ function Qp({
     m = 0,
     p = ["Весна", "Лето", "Осень", "Зима"];
   function S(M) {
+    if (M.hunt) return;
     M.drop === "wood" &&
       l.push({ x: M.x, z: M.z, y: M.y, id: M.id, due: n() + 72 }),
       d.push({
@@ -507,4 +497,4 @@ var { sin: ki, cos: Va, hypot: Y1, random: _p } = Math,
     "Плотва,Карась,Окунь,Лещ,Карп,Щука,Форель,Судак,Сом,Хариус,Налим,Стерлядь,Лунный угорь,Грозовой карп,Золотой таймень".split(
       ",",
     ),
-  em = ["Рыбалка", "Природа", "Ферма", "Легенды", "Ремёсла", "Сезоны"];
+  em = ["Рыбалка", "Природа", "Ферма", "Легенды", "Ремёсла", "Сезоны", "Охота"];

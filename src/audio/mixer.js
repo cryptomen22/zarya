@@ -310,6 +310,12 @@ function m1(i) {
       (z.free = ee + B + O.buffer.duration / P + 0.012);
   }
   function L(w, pan = 0, volume = 1) {
+    if (w.startsWith("hunt:")) {
+      const [main, layer, rate] = huntKinds[w.slice(5)].sounds;
+      q(main, 0.75 * volume, rate, 0, t, pan);
+      q(layer, 0.57 * volume, rate * 1.13, 0.085, t, pan);
+      return;
+    }
     if (w === "timber") {
       q("chop", volume * 0.86, 0.59, 0, t, pan);
       q("grass0", volume * 0.76, 0.52, 0.07, t, pan);

@@ -19,6 +19,8 @@
   "render/atmosphere",
   "world/wildlife",
   "world/seasons",
+  "world/hunts",
+  "render/hunt-models",
   "ui/backpack",
   "render/objects",
   "render/animals",

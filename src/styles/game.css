@@ -1781,3 +1781,5 @@ html[lang=ru] .englishHelp,html[lang=en] .russianHelp{display:none}
 #layoutEditor section .joy{width:clamp(90px,24vh,146px)}
 #layoutEditor section .selected{outline:3px solid #ffca7a;z-index:1}
 #layoutEditor input{width:16vw;accent-color:#ffd392}
+
+#hud.frostbite:not(.hurt){box-shadow:inset 0 0 12vh #97edffae}
