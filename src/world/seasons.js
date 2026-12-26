@@ -39,6 +39,11 @@ function expedition({
     shards: 0,
     year: 0,
   });
+  // Old saves stored the visitor two metres west of the campfire.
+  if (log.visitor) {
+    log.campOffer = { x: log.visitor.x + 2, z: log.visitor.z };
+    delete log.visitor;
+  }
   let scan = 0,
     notice = 0,
     tracks = [],
@@ -144,15 +149,15 @@ function expedition({
     }
     if (p.day !== log.roll) {
       log.roll = p.day;
-      log.visitor = null;
+      log.campOffer = null;
       if (p.day > 1 && cn(p.day, Mn, 137) < 0.32) {
         const camp = game.fires.find((f) => !f.dead && distance(f) < 60);
         if (camp) {
-          log.visitor = { x: camp.x - 2, z: camp.z };
+          log.campOffer = { x: camp.x, z: camp.z };
           be(
             tr(
-              "У костра остановился странник · Сезоны",
-              "A wanderer has arrived by the fire · Seasons",
+              "У костра доступен обмен · Сезоны",
+              "Trade available at the fire · Seasons",
             ),
             4200,
           );
@@ -160,21 +165,9 @@ function expedition({
       }
     }
   }
-  function draw(mesh, time) {
+  function draw(mesh) {
     for (const m of tracks)
       mesh("Track", m.x, m.y + 0.021, m.z, m.a, 0.59, 0, 0xab967f);
-    const guest = log.visitor;
-    if (guest && distance(guest) < 35)
-      mesh(
-        "Trader",
-        guest.x,
-        Ne(guest.x, guest.z),
-        guest.z,
-        Math.atan2(p.x - guest.x, p.z - guest.z),
-        1,
-        0,
-        0xaad8ed,
-      );
     for (const b of game.world.builds)
       if (b.type === "Plot" && b.data.irrigated && distance(b) < 22)
         mesh("Crystal", b.x + 0.62, b.y + 0.18, b.z, 0.2, 0.45, 0, 0x69ceff);
@@ -319,11 +312,11 @@ function expedition({
         },
         p.food < 100,
       );
-    if (log.visitor)
+    if (log.campOffer)
       row(
-        tr("Странник у огня", "Camp wanderer") +
+        tr("Обмен у костра", "Campfire trade") +
           " · " +
-          Math.round(distance(log.visitor)) +
+          Math.round(distance(log.campOffer)) +
           " m",
         tr(
           "До полуночи · 3 ягоды за 2 шерсти",
@@ -333,9 +326,9 @@ function expedition({
         () => {
           inv.berry -= 3;
           plus("wool", 2);
-          log.visitor = null;
+          log.campOffer = null;
         },
-        distance(log.visitor) < 5 && inv.berry >= 3,
+        distance(log.campOffer) < 5 && inv.berry >= 3,
       );
     row(
       tr("Осколки льда", "Frost shards") + " × " + log.shards,

@@ -143,3 +143,30 @@ for (const rate of [15, 30, 60, 120]) {
   assert.equal(chips, 1);
   assert.ok(Math.abs(tree.stopAngle - Math.PI / 2) < 1e-6);
 }
+
+// Both trade windows can be active at noon without spawning camp figures.
+const farm = runInNewContext(read("world/farming") + "\nDp", {
+  ...ctx, Eu: ["wheat"], De: { wheat: "Wheat" }, jp: {},
+});
+const camp = {
+  ...args,
+  p: { ...p, hour: 12, day: 8 },
+  v: { gear: {}, expedition: { roll: 8, visitor: { x: -2, z: 0 } } },
+  game: { fires: [{ x: 0, z: 0 }], mobs: [], world: { builds: [] } },
+  inv: { berry: 3 },
+  near: type => type === "Fire",
+};
+const market = farm(camp);
+const offers = expedition(camp);
+const models = [];
+for (const system of [market, offers]) {
+  system.tick(0.02, 1);
+  system.draw(type => models.push(type), 1);
+}
+assert.ok(!models.includes("Trader"));
+assert.equal(camp.v.expedition.campOffer.x, 0);
+const actions = [];
+const collect = (name, label) => actions.push(label);
+market.menu(() => {}, collect);
+offers.menu((name, hint, label) => actions.push(label), collect);
+assert.ok(actions.includes("Нанять") && actions.includes("Trade"));
