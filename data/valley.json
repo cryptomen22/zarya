@@ -1,0 +1,2683 @@
+{
+  "names": {
+    "Smithy": "Кузница",
+    "Anvil": "Наковальня",
+    "Sawmill": "Лесопилка",
+    "Mason": "Камнерез",
+    "Loom": "Ткацкий станок",
+    "Lab": "Алхимический стол",
+    "Smoker": "Коптильня",
+    "Kiln": "Плавильная печь",
+    "Enchanter": "Стол зачарований",
+    "Dryer": "Сушилка",
+    "spear": "Копьё",
+    "knife": "Кинжал",
+    "mallet": "Боевой молот",
+    "crossbow": "Арбалет",
+    "spade": "Лопата",
+    "sickle": "Серп",
+    "saw": "Пила",
+    "shears": "Ножницы",
+    "scope": "Подзорная труба",
+    "lantern": "Фонарь",
+    "pail": "Ведро",
+    "coal": "Уголь",
+    "aurum": "Золото",
+    "silver": "Серебро",
+    "gem": "Алмаз",
+    "clay": "Глина",
+    "sand": "Песок",
+    "glass": "Стекло",
+    "brick": "Кирпич",
+    "hide": "Шкура",
+    "leather": "Кожа",
+    "fabric": "Ткань",
+    "rope": "Верёвка",
+    "nail": "Гвозди",
+    "sheet": "Пластина",
+    "gear": "Шестерня",
+    "oak": "Лиственная древесина",
+    "fir": "Хвойная древесина",
+    "crystal": "Лунный кристалл",
+    "smoked": "Копчёная рыба",
+    "jersey": "Кожаная куртка",
+    "gilded": "Золотая броня",
+    "arcane": "Кристальная броня",
+    "pack1": "Походный рюкзак",
+    "pack2": "Горный рюкзак",
+    "flare": "Огненная стрела",
+    "pierce": "Стальная стрела",
+    "bomb": "Горный заряд",
+    "health": "Живица",
+    "haste": "Ветер",
+    "fury": "Сила",
+    "salve": "Бальзам",
+    "tonic": "Тоник",
+    "ward": "Щит травника",
+    "edge": "Руна клинка",
+    "split": "Руна леса",
+    "quarry": "Руна недр",
+    "quiver": "Руна стрелка",
+    "luck": "Руна рыбака",
+    "lens": "Линза",
+    "bottle": "Сосуд",
+    "bolt": "Болт",
+    "wheel": "Колесо",
+    "chisel": "Резец",
+    "silk": "Полотно",
+    "coalBlock": "Брикет",
+    "ink": "Чернила",
+    "thread": "Нить",
+    "resin": "Смола",
+    "steel": "Сталь",
+    "board": "Брус",
+    "dust": "Звёздная пыль",
+    "waterJar": "Вода",
+    "bundle": "Вязанка",
+    "Fence": "Ограда",
+    "FarmGate": "Калитка",
+    "Table": "Обеденный стол",
+    "wheat": "Пшеница",
+    "carrot": "Морковь",
+    "potato": "Картофель",
+    "squash": "Тыква",
+    "corn": "Кукуруза",
+    "beet": "Свёкла",
+    "flax": "Лён",
+    "tomato": "Томаты",
+    "milk": "Молоко",
+    "egg": "Яйца",
+    "wool": "Шерсть",
+    "bread": "Хлеб",
+    "cheese": "Сыр",
+    "stew": "Рагу",
+    "omelet": "Омлет",
+    "bow": "Лук",
+    "arrow": "Стрелы",
+    "rod": "Удочка",
+    "fish": "Рыба",
+    "soup": "Уха",
+    "Furnace": "Печь",
+    "turquoiseBar": "Сплав бирюзы",
+    "copperBar": "Медный слиток",
+    "ironBar": "Железный слиток",
+    "starBar": "Звёздный слиток",
+    "LampPost": "Уличный фонарь",
+    "Cabin": "Сруб",
+    "Plot": "Грядка",
+    "wood": "Древесина",
+    "stone": "Камень",
+    "ore": "Бирюза",
+    "copper": "Медь",
+    "iron": "Железо",
+    "star": "Звёздная руда",
+    "hoe": "Мотыга",
+    "plate": "Доспех",
+    "shield": "Щит",
+    "planks": "Доски",
+    "berry": "Ягоды",
+    "meat": "Мясо",
+    "meal": "Ягодный перекус",
+    "roast": "Жаркое",
+    "sword": "Меч",
+    "axe": "Топор",
+    "pick": "Кирка",
+    "torch": "Факел",
+    "Bench": "Верстак",
+    "Deck": "Настил",
+    "WindowWall": "Стена с окном",
+    "Wall": "Стена",
+    "Tent": "Палатка",
+    "Log": "Бревно",
+    "Roof": "Навес",
+    "Fire": "Костёр"
+  },
+  "build": [
+    "Smithy",
+    "Anvil",
+    "Sawmill",
+    "Mason",
+    "Loom",
+    "Lab",
+    "Smoker",
+    "Kiln",
+    "Enchanter",
+    "Dryer",
+    "Fence",
+    "Table",
+    "FarmGate",
+    "Furnace",
+    "LampPost",
+    "Bench",
+    "Fire",
+    "Tent",
+    "Roof",
+    "Log",
+    "Deck",
+    "WindowWall",
+    "Wall",
+    "Cabin",
+    "Plot"
+  ],
+  "food": {
+    "smoked": 65,
+    "bread": 48,
+    "cheese": 52,
+    "stew": 87,
+    "omelet": 61,
+    "carrot": 14,
+    "tomato": 12,
+    "milk": 15,
+    "soup": 72,
+    "berry": 12,
+    "meal": 32,
+    "roast": 60
+  },
+  "tools": {
+    "spear": "Spear",
+    "knife": "Knife",
+    "mallet": "Mallet",
+    "crossbow": "Crossbow",
+    "spade": "Spade",
+    "sickle": "Sickle",
+    "saw": "Saw",
+    "shears": "Shears",
+    "scope": "Scope",
+    "lantern": "Lantern",
+    "pail": "Pail",
+    "hoe": "Hoe",
+    "bow": "Bow",
+    "rod": "Rod",
+    "sword": "Sword",
+    "axe": "Axe",
+    "pick": "Pick",
+    "torch": "Torch"
+  },
+  "hunts": {
+    "leshy": {
+      "title": [
+        "Леший",
+        "Leshy"
+      ],
+      "loot": [
+        "Сердцевина леса",
+        "Heartwood"
+      ],
+      "hint": [
+        "Ищите среди деревьев. Оживает рядом с вами.",
+        "In the forest. Wakes when approached."
+      ],
+      "hp": 16,
+      "speed": 1.9,
+      "damage": 10,
+      "mask": "Fir",
+      "drop": "planks",
+      "sounds": [
+        "chop",
+        "leaves",
+        0.65
+      ]
+    },
+    "watcher": {
+      "title": [
+        "Наблюдатель",
+        "Watcher"
+      ],
+      "loot": [
+        "Стеклянный глаз",
+        "Glass eye"
+      ],
+      "hint": [
+        "После заката. Смотрите прямо на него, чтобы остановить.",
+        "After dusk. Keep it in view to stop it."
+      ],
+      "hp": 12,
+      "speed": 4,
+      "damage": 12,
+      "drop": "ore",
+      "sounds": [
+        "owl",
+        "bell",
+        0.61
+      ]
+    },
+    "mimic": {
+      "title": [
+        "Мимик",
+        "Mimic"
+      ],
+      "loot": [
+        "Зуб замка",
+        "Lock fang"
+      ],
+      "hint": [
+        "Среди руин и в подземельях. Сундук с клыками.",
+        "In ruins and dungeons. A chest with fangs."
+      ],
+      "hp": 15,
+      "speed": 2.6,
+      "damage": 11,
+      "mask": "Chest",
+      "drop": "ironBar",
+      "sounds": [
+        "door",
+        "bite",
+        1.32
+      ]
+    },
+    "archer": {
+      "title": [
+        "Скелет-лучник",
+        "Skeleton archer"
+      ],
+      "loot": [
+        "Костяная тетива",
+        "Bone bowstring"
+      ],
+      "hint": [
+        "Охраняет руины. Уходите в сторону после выстрела.",
+        "Guards ruins. Sidestep after the shot."
+      ],
+      "hp": 13,
+      "speed": 1.9,
+      "damage": 8,
+      "drop": "arrow",
+      "sounds": [
+        "bow",
+        "stone1",
+        1.16
+      ]
+    },
+    "yeti": {
+      "title": [
+        "Йети",
+        "Yeti"
+      ],
+      "loot": [
+        "Белая шкура",
+        "Snow pelt"
+      ],
+      "hint": [
+        "В снежных горах. Бросает валуны по дуге.",
+        "Snowy mountains. Throws boulders in an arc."
+      ],
+      "hp": 26,
+      "speed": 2.25,
+      "damage": 14,
+      "drop": "wool",
+      "sounds": [
+        "guardian",
+        "rock",
+        0.74
+      ]
+    },
+    "drowned": {
+      "title": [
+        "Топляк",
+        "Drowner"
+      ],
+      "loot": [
+        "Жемчуг глубин",
+        "Deep pearl"
+      ],
+      "hint": [
+        "В открытой воде. Уклонитесь от захвата или плывите к берегу.",
+        "Open water. Dodge its grasp or swim ashore."
+      ],
+      "hp": 13,
+      "speed": 2.5,
+      "damage": 7,
+      "drop": "fish",
+      "sounds": [
+        "water1",
+        "boar",
+        0.78
+      ]
+    },
+    "basalt": {
+      "title": [
+        "Каменный паук",
+        "Stone spider"
+      ],
+      "loot": [
+        "Базальтовый шёлк",
+        "Basalt silk"
+      ],
+      "hint": [
+        "Прячется у руды и в гротах. Замедляет паутиной.",
+        "Hides near ore and in caves. Webs slow you."
+      ],
+      "hp": 11,
+      "speed": 3,
+      "damage": 6,
+      "mask": "Stone",
+      "drop": "copper",
+      "sounds": [
+        "rock",
+        "bat",
+        1.38
+      ]
+    },
+    "wendigo": {
+      "title": [
+        "Вендиго",
+        "Wendigo"
+      ],
+      "loot": [
+        "Чёрный рог",
+        "Black antler"
+      ],
+      "hint": [
+        "Ночью в лесах. Боится костра и зажжённого факела.",
+        "Night forests. Fears fire and lit torches."
+      ],
+      "hp": 21,
+      "speed": 3.25,
+      "damage": 13,
+      "drop": "meat",
+      "sounds": [
+        "deer",
+        "wolf",
+        0.68
+      ]
+    },
+    "titan": {
+      "title": [
+        "Лесной титан",
+        "Forest titan"
+      ],
+      "loot": [
+        "Семя исполина",
+        "Titan seed"
+      ],
+      "hint": [
+        "Сначала победите Королеву пауков. Титан призывает живые деревья.",
+        "Defeat the Spider Queen first. The titan summons living trees."
+      ],
+      "hp": 74,
+      "speed": 1.6,
+      "damage": 18,
+      "site": "maples",
+      "drop": "turquoiseBar",
+      "sounds": [
+        "guardian",
+        "chop",
+        0.52
+      ]
+    },
+    "dragon": {
+      "title": [
+        "Ледяной дракон",
+        "Ice dragon"
+      ],
+      "loot": [
+        "Ледяная чешуя",
+        "Frost scale"
+      ],
+      "hint": [
+        "Ледяное дыхание замораживает землю. Двигайтесь поперёк атаки.",
+        "Frost breath freezes the ground. Move across its path."
+      ],
+      "hp": 86,
+      "speed": 2.35,
+      "damage": 14,
+      "site": "snow",
+      "drop": "starBar",
+      "sounds": [
+        "wolf",
+        "flutter",
+        0.56
+      ]
+    },
+    "eclipse": {
+      "title": [
+        "Пожиратель Зари",
+        "Dawn devourer"
+      ],
+      "loot": [
+        "Ядро рассвета",
+        "Dawn core"
+      ],
+      "hint": [
+        "Победите титана и дракона. Три фазы боя у Южного огня.",
+        "Defeat the titan and dragon. Three phases at Southern Light."
+      ],
+      "hp": 124,
+      "speed": 2.65,
+      "damage": 17,
+      "site": "lighthouse",
+      "drop": "starBar",
+      "sounds": [
+        "thunder",
+        "guardian",
+        1.19
+      ]
+    }
+  },
+  "objects": {
+    "Smithy": [
+      "Кузница",
+      0.86
+    ],
+    "Anvil": [
+      "Наковальня",
+      0.86
+    ],
+    "Sawmill": [
+      "Лесопилка",
+      0.86
+    ],
+    "Mason": [
+      "Камнерез",
+      0.86
+    ],
+    "Loom": [
+      "Ткацкий станок",
+      0.86
+    ],
+    "Lab": [
+      "Алхимический стол",
+      0.86
+    ],
+    "Smoker": [
+      "Коптильня",
+      0.86
+    ],
+    "Kiln": [
+      "Плавильная печь",
+      0.86
+    ],
+    "Enchanter": [
+      "Стол зачарований",
+      0.86
+    ],
+    "Dryer": [
+      "Сушилка",
+      0.86
+    ],
+    "Keep": [
+      "Бастион",
+      1.46
+    ],
+    "MineArch": [
+      "Крепь",
+      0
+    ],
+    "Fence": [
+      "Ограда",
+      1
+    ],
+    "FarmGate": [
+      "Калитка",
+      1
+    ],
+    "Table": [
+      "Стол",
+      0.78
+    ],
+    "Frost": [
+      "Снежная ель",
+      0.36,
+      13,
+      "wood",
+      6
+    ],
+    "Beacon": [
+      "Камень ветров",
+      1.05
+    ],
+    "Chest": [
+      "Сундук",
+      0.64
+    ],
+    "Pillar": [
+      "Древняя колонна",
+      0.75,
+      9,
+      "stone",
+      9
+    ],
+    "Fir": [
+      "Ель",
+      0.36,
+      10,
+      "wood",
+      5
+    ],
+    "Spruce": [
+      "Сосна",
+      0.33,
+      10,
+      "wood",
+      5
+    ],
+    "Maple": [
+      "Клён",
+      0.39,
+      10,
+      "wood",
+      5
+    ],
+    "Oak": [
+      "Дуб",
+      0.39,
+      10,
+      "wood",
+      5
+    ],
+    "Berry": [
+      "Ягоды",
+      0,
+      1,
+      "berry",
+      3
+    ],
+    "Stone": [
+      "Валун",
+      0.95,
+      10,
+      "stone",
+      4
+    ],
+    "Vein": [
+      "Жила бирюзы",
+      0.94,
+      6,
+      "ore",
+      5
+    ],
+    "Ore": [
+      "Руда",
+      1,
+      5,
+      "ore",
+      3
+    ],
+    "Fox": [
+      "Лиса",
+      0,
+      2,
+      "meat",
+      2
+    ],
+    "Hare": [
+      "Заяц",
+      0,
+      1,
+      "meat",
+      1
+    ],
+    "Deer": [
+      "Олень",
+      0,
+      3,
+      "meat",
+      3
+    ],
+    "Spinner": [
+      "Бирюзовый паук",
+      0,
+      7,
+      "ore",
+      2
+    ],
+    "Wraith": [
+      "Дух склепа",
+      0,
+      13,
+      "ore",
+      4
+    ],
+    "Wolf": [
+      "Теневой волк",
+      0,
+      6,
+      "meat",
+      2
+    ],
+    "Boar": [
+      "Кабан",
+      0,
+      4,
+      "meat",
+      4
+    ],
+    "Bat": [
+      "Ночная крылатка",
+      0,
+      3,
+      "ore",
+      1
+    ],
+    "LampPost": [
+      "Уличный фонарь",
+      0.25
+    ],
+    "Cabin": [
+      "Сруб",
+      2.88
+    ],
+    "Plot": [
+      "Грядка",
+      1.15
+    ],
+    "Wagon": [
+      "Караван",
+      0
+    ],
+    "Posts": [
+      "Ворота · рычаг",
+      2.35
+    ],
+    "Mill": [
+      "Мельница",
+      1.25
+    ],
+    "Well": [
+      "Колодец",
+      0.79
+    ],
+    "Smith": [
+      "Кузнец Мирон",
+      0
+    ],
+    "Trader": [
+      "Купчиха Лада",
+      0
+    ],
+    "Guardian": [
+      "Каменный страж",
+      0,
+      10,
+      "ore",
+      3
+    ],
+    "Wisp": [
+      "Болотный огонёк",
+      0,
+      9,
+      "ore",
+      1
+    ],
+    "Cinder": [
+      "Угольный жук",
+      0,
+      8,
+      "copper",
+      1
+    ],
+    "Furnace": [
+      "Печь",
+      0.84
+    ],
+    "Fire": [
+      "Костёр",
+      0.48
+    ],
+    "Bench": [
+      "Верстак",
+      0.95
+    ],
+    "Tent": [
+      "Палатка",
+      1.6
+    ],
+    "Deck": [
+      "Настил",
+      1.15
+    ],
+    "WindowWall": [
+      "Стена с окном",
+      1.05
+    ],
+    "Wall": [
+      "Стена",
+      1.05
+    ],
+    "Roof": [
+      "Навес",
+      0
+    ],
+    "Log": [
+      "Бревно",
+      0.96
+    ]
+  },
+  "places": [
+    {
+      "id": "camp",
+      "name": "Лагерь",
+      "x": 1,
+      "z": 1,
+      "y": 0,
+      "detail": "Костёр, палатка и озеро у подножия гор."
+    },
+    {
+      "id": "maples",
+      "name": "Рыжая роща",
+      "x": -126,
+      "z": 14,
+      "y": 2,
+      "detail": "Клёны и лисы. В сундуке лежат доски.",
+      "loot": "planks",
+      "amount": 6
+    },
+    {
+      "id": "pass",
+      "name": "Перевал",
+      "x": 38,
+      "z": -161,
+      "y": 22,
+      "detail": "Каменистая тропа к северу. В сундуке кирка.",
+      "loot": "pick",
+      "amount": 1
+    },
+    {
+      "id": "snow",
+      "name": "Белый бор",
+      "x": -44,
+      "z": -326,
+      "y": 23,
+      "detail": "Заснеженные ели и жила бирюзы. Запас жаркого у камня.",
+      "loot": "roast",
+      "amount": 4
+    },
+    {
+      "id": "peak",
+      "name": "Край неба",
+      "x": -176,
+      "z": -739,
+      "y": 48,
+      "detail": "Северная вершина. Ночью здесь видно сияние.",
+      "loot": "ore",
+      "amount": 15
+    },
+    {
+      "id": "arch",
+      "name": "Врата ветра",
+      "x": 316,
+      "z": -75,
+      "y": 19,
+      "detail": "Руины за рекой. Ищите меч у каменной арки.",
+      "loot": "sword",
+      "amount": 1
+    },
+    {
+      "id": "shore",
+      "name": "Тихая бухта",
+      "x": 52,
+      "z": 340,
+      "y": 1,
+      "detail": "Песчаный берег южного озера. В сундуке еда.",
+      "loot": "meal",
+      "amount": 5
+    },
+    {
+      "id": "lighthouse",
+      "name": "Южный огонь",
+      "x": 216,
+      "z": 706,
+      "y": 6,
+      "detail": "Дальний берег за рекой. В сундуке палатка.",
+      "loot": "Tent",
+      "amount": 1
+    }
+  ],
+  "icons": [
+    "coal",
+    "clay",
+    "sand",
+    "resin",
+    "dust",
+    "gem",
+    "crystal",
+    "potato",
+    "aurum",
+    "silver",
+    "brick",
+    "sheet",
+    "steel",
+    "coalBlock",
+    "glass",
+    "lens",
+    "hide",
+    "leather",
+    "fabric",
+    "silk",
+    "gear",
+    "wheel",
+    "rope",
+    "oak",
+    "fir",
+    "board",
+    "bundle",
+    "health",
+    "haste",
+    "fury",
+    "salve",
+    "tonic",
+    "ward",
+    "bottle",
+    "ink",
+    "waterJar",
+    "milk",
+    "edge",
+    "split",
+    "quarry",
+    "quiver",
+    "luck",
+    "jersey",
+    "gilded",
+    "arcane",
+    "pack1",
+    "pack2",
+    "flare",
+    "pierce",
+    "bolt",
+    "chisel",
+    "nail",
+    "bomb",
+    "thread",
+    "wool",
+    "carrot",
+    "tomato",
+    "squash",
+    "beet",
+    "corn",
+    "wheat",
+    "flax",
+    "egg",
+    "bread",
+    "cheese",
+    "stew",
+    "omelet",
+    "soup",
+    "smoked",
+    "spear",
+    "knife",
+    "mallet",
+    "crossbow",
+    "spade",
+    "sickle",
+    "saw",
+    "shears",
+    "scope",
+    "lantern",
+    "pail",
+    "Smithy",
+    "Anvil",
+    "Sawmill",
+    "Mason",
+    "Loom",
+    "Lab",
+    "Smoker",
+    "Kiln",
+    "Enchanter",
+    "Dryer",
+    "Table",
+    "Fence",
+    "FarmGate"
+  ],
+  "tiers": [
+    null,
+    {
+      "name": "Камень",
+      "power": 2,
+      "period": 0.77,
+      "wear": 2,
+      "sword": 3
+    },
+    {
+      "name": "Бирюза",
+      "power": 2.5,
+      "period": 0.72,
+      "wear": 1.5,
+      "sword": 4
+    },
+    {
+      "name": "Медь",
+      "power": 3.5,
+      "period": 0.67,
+      "wear": 1,
+      "sword": 5
+    },
+    {
+      "name": "Железо",
+      "power": 5,
+      "period": 0.62,
+      "wear": 0.65,
+      "sword": 7
+    },
+    {
+      "name": "Звёздная сталь",
+      "power": 10,
+      "period": 0.58,
+      "wear": 0.4,
+      "sword": 10
+    }
+  ],
+  "recipes": [
+    {
+      "id": "Bench",
+      "at": "hand",
+      "n": 1,
+      "cost": {
+        "wood": 4
+      },
+      "tier": 1
+    },
+    {
+      "id": "Furnace",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "stone": 8
+      },
+      "tier": 1
+    },
+    {
+      "id": "planks",
+      "at": "hand",
+      "n": 2,
+      "cost": {
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "sword",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "stone": 2,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "pick",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "stone": 3,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "axe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "stone": 3,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "hoe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "stone": 2,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "shield",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 3,
+        "stone": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "plate",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 2,
+        "stone": 5
+      },
+      "tier": 1
+    },
+    {
+      "id": "torch",
+      "at": "hand",
+      "n": 1,
+      "cost": {
+        "planks": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "Fire",
+      "at": "hand",
+      "n": 1,
+      "cost": {
+        "wood": 2,
+        "stone": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "Log",
+      "at": "hand",
+      "n": 1,
+      "cost": {
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "Wall",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 4
+      },
+      "tier": 1
+    },
+    {
+      "id": "Tent",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 2,
+        "stone": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "Roof",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 3,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "rod",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "Plot",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "wood": 2,
+        "berry": 1,
+        "planks": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "LampPost",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 3,
+        "copperBar": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "Cabin",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 5,
+        "stone": 3
+      },
+      "tier": 1
+    },
+    {
+      "id": "bow",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "planks": 2,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "arrow",
+      "at": "Bench",
+      "n": 8,
+      "cost": {
+        "stone": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "id": "sword",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 3,
+        "sword": 1,
+        "wood": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "axe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 3,
+        "axe": 1,
+        "wood": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "pick",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 3,
+        "pick": 1,
+        "wood": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "hoe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 3,
+        "hoe": 1,
+        "wood": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "plate",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 5,
+        "planks": 2,
+        "plate": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "rod",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 3,
+        "rod": 1,
+        "wood": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "bow",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "turquoiseBar": 3,
+        "bow": 1,
+        "wood": 1
+      },
+      "tier": 2
+    },
+    {
+      "id": "sword",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 3,
+        "sword": 1,
+        "wood": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "axe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 3,
+        "axe": 1,
+        "wood": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "pick",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 3,
+        "pick": 1,
+        "wood": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "hoe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 3,
+        "hoe": 1,
+        "wood": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "plate",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 5,
+        "planks": 2,
+        "plate": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "rod",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 3,
+        "rod": 1,
+        "wood": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "bow",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "copperBar": 3,
+        "bow": 1,
+        "wood": 1
+      },
+      "tier": 3
+    },
+    {
+      "id": "sword",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "sword": 1,
+        "wood": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "axe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "axe": 1,
+        "wood": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "pick",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "pick": 1,
+        "wood": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "hoe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "hoe": 1,
+        "wood": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "plate",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 5,
+        "planks": 2,
+        "plate": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "rod",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "rod": 1,
+        "wood": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "bow",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "bow": 1,
+        "wood": 1
+      },
+      "tier": 4
+    },
+    {
+      "id": "sword",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 3,
+        "sword": 1,
+        "wood": 1
+      },
+      "tier": 5
+    },
+    {
+      "id": "axe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 3,
+        "axe": 1,
+        "wood": 1
+      },
+      "tier": 5
+    },
+    {
+      "id": "pick",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 3,
+        "pick": 1,
+        "wood": 1
+      },
+      "tier": 5
+    },
+    {
+      "id": "hoe",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 3,
+        "hoe": 1,
+        "wood": 1
+      },
+      "tier": 5
+    },
+    {
+      "id": "plate",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 5,
+        "planks": 2,
+        "plate": 1
+      },
+      "tier": 5
+    },
+    {
+      "id": "rod",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 3,
+        "rod": 1,
+        "wood": 1
+      },
+      "tier": 5
+    },
+    {
+      "id": "bow",
+      "at": "Bench",
+      "n": 1,
+      "cost": {
+        "starBar": 3,
+        "bow": 1,
+        "wood": 1
+      },
+      "tier": 5
+    },
+    {
+      "at": "Bench",
+      "id": "Deck",
+      "n": 1,
+      "cost": {
+        "planks": 4,
+        "stone": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "WindowWall",
+      "n": 1,
+      "cost": {
+        "planks": 4,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Smithy",
+      "n": 1,
+      "cost": {
+        "stone": 6,
+        "copperBar": 2,
+        "wood": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Anvil",
+      "n": 1,
+      "cost": {
+        "ironBar": 3,
+        "stone": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Sawmill",
+      "n": 1,
+      "cost": {
+        "wood": 4,
+        "copperBar": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Mason",
+      "n": 1,
+      "cost": {
+        "stone": 5,
+        "copperBar": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Loom",
+      "n": 1,
+      "cost": {
+        "planks": 4,
+        "flax": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Lab",
+      "n": 1,
+      "cost": {
+        "planks": 4,
+        "ore": 3,
+        "glass": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Smoker",
+      "n": 1,
+      "cost": {
+        "stone": 4,
+        "planks": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Kiln",
+      "n": 1,
+      "cost": {
+        "stone": 8,
+        "ironBar": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Enchanter",
+      "n": 1,
+      "cost": {
+        "starBar": 2,
+        "planks": 6,
+        "gem": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "Dryer",
+      "n": 1,
+      "cost": {
+        "wood": 4,
+        "berry": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "spade",
+      "n": 1,
+      "cost": {
+        "wood": 2,
+        "stone": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "sickle",
+      "n": 1,
+      "cost": {
+        "copperBar": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "pail",
+      "n": 1,
+      "cost": {
+        "copperBar": 2,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "rope",
+      "n": 1,
+      "cost": {
+        "flax": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "bundle",
+      "n": 1,
+      "cost": {
+        "wood": 4
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "coal",
+      "n": 1,
+      "cost": {
+        "bundle": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "thread",
+      "n": 1,
+      "cost": {
+        "wool": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Bench",
+      "id": "resin",
+      "n": 1,
+      "cost": {
+        "fir": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "nail",
+      "n": 6,
+      "cost": {
+        "copperBar": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "sheet",
+      "n": 1,
+      "cost": {
+        "ironBar": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "steel",
+      "n": 1,
+      "cost": {
+        "ironBar": 1,
+        "coal": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "gear",
+      "n": 1,
+      "cost": {
+        "copperBar": 1,
+        "wheel": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "spear",
+      "n": 1,
+      "cost": {
+        "ironBar": 2,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "knife",
+      "n": 1,
+      "cost": {
+        "ironBar": 1,
+        "leather": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "mallet",
+      "n": 1,
+      "cost": {
+        "steel": 2,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "crossbow",
+      "n": 1,
+      "cost": {
+        "gear": 1,
+        "sheet": 1,
+        "rope": 1,
+        "board": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "bolt",
+      "n": 8,
+      "cost": {
+        "copperBar": 1,
+        "planks": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "shears",
+      "n": 1,
+      "cost": {
+        "ironBar": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "saw",
+      "n": 1,
+      "cost": {
+        "sheet": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "lantern",
+      "n": 1,
+      "cost": {
+        "glass": 1,
+        "copperBar": 1,
+        "coal": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "gilded",
+      "n": 1,
+      "cost": {
+        "aurum": 3,
+        "sheet": 1,
+        "leather": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smithy",
+      "id": "arcane",
+      "n": 1,
+      "cost": {
+        "gem": 2,
+        "crystal": 1,
+        "sheet": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Anvil",
+      "id": "pierce",
+      "n": 8,
+      "cost": {
+        "steel": 1,
+        "arrow": 8
+      },
+      "tier": 1
+    },
+    {
+      "at": "Anvil",
+      "id": "flare",
+      "n": 8,
+      "cost": {
+        "resin": 1,
+        "arrow": 8
+      },
+      "tier": 1
+    },
+    {
+      "at": "Anvil",
+      "id": "chisel",
+      "n": 1,
+      "cost": {
+        "ironBar": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Anvil",
+      "id": "scope",
+      "n": 1,
+      "cost": {
+        "lens": 2,
+        "copperBar": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Anvil",
+      "id": "shield",
+      "n": 1,
+      "cost": {
+        "sheet": 1,
+        "board": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Anvil",
+      "id": "nail",
+      "n": 10,
+      "cost": {
+        "ironBar": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "planks",
+      "n": 4,
+      "cost": {
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "planks",
+      "n": 6,
+      "cost": {
+        "oak": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "planks",
+      "n": 5,
+      "cost": {
+        "fir": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "board",
+      "n": 1,
+      "cost": {
+        "planks": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "wheel",
+      "n": 1,
+      "cost": {
+        "board": 1,
+        "nail": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "Wall",
+      "n": 2,
+      "cost": {
+        "board": 2,
+        "nail": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "Log",
+      "n": 3,
+      "cost": {
+        "wood": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "Fence",
+      "n": 2,
+      "cost": {
+        "board": 1,
+        "nail": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "FarmGate",
+      "n": 1,
+      "cost": {
+        "board": 2,
+        "nail": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "Table",
+      "n": 1,
+      "cost": {
+        "board": 1,
+        "nail": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "Cabin",
+      "n": 1,
+      "cost": {
+        "board": 4,
+        "brick": 3,
+        "nail": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Sawmill",
+      "id": "Roof",
+      "n": 1,
+      "cost": {
+        "board": 2,
+        "nail": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "sand",
+      "n": 2,
+      "cost": {
+        "stone": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "brick",
+      "n": 1,
+      "cost": {
+        "clay": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "lens",
+      "n": 1,
+      "cost": {
+        "glass": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "dust",
+      "n": 2,
+      "cost": {
+        "star": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "Plot",
+      "n": 1,
+      "cost": {
+        "brick": 1,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "Fire",
+      "n": 1,
+      "cost": {
+        "stone": 2,
+        "fir": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Mason",
+      "id": "coalBlock",
+      "n": 1,
+      "cost": {
+        "coal": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "thread",
+      "n": 2,
+      "cost": {
+        "flax": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "fabric",
+      "n": 1,
+      "cost": {
+        "thread": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "rope",
+      "n": 2,
+      "cost": {
+        "wool": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "silk",
+      "n": 1,
+      "cost": {
+        "fabric": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "jersey",
+      "n": 1,
+      "cost": {
+        "leather": 3,
+        "thread": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "pack1",
+      "n": 1,
+      "cost": {
+        "fabric": 2,
+        "leather": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "pack2",
+      "n": 1,
+      "cost": {
+        "silk": 2,
+        "leather": 2,
+        "pack1": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Loom",
+      "id": "Tent",
+      "n": 1,
+      "cost": {
+        "fabric": 2,
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "ink",
+      "n": 1,
+      "cost": {
+        "coal": 1,
+        "waterJar": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "health",
+      "n": 1,
+      "cost": {
+        "bottle": 1,
+        "berry": 3
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "salve",
+      "n": 1,
+      "cost": {
+        "berry": 1,
+        "milk": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "tonic",
+      "n": 1,
+      "cost": {
+        "bottle": 1,
+        "corn": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "haste",
+      "n": 1,
+      "cost": {
+        "bottle": 1,
+        "beet": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "fury",
+      "n": 1,
+      "cost": {
+        "bottle": 1,
+        "tomato": 1,
+        "ore": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "ward",
+      "n": 1,
+      "cost": {
+        "bottle": 1,
+        "crystal": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "bomb",
+      "n": 1,
+      "cost": {
+        "coalBlock": 1,
+        "dust": 1,
+        "clay": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Lab",
+      "id": "crystal",
+      "n": 1,
+      "cost": {
+        "dust": 3,
+        "gem": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Dryer",
+      "id": "leather",
+      "n": 1,
+      "cost": {
+        "hide": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Dryer",
+      "id": "rope",
+      "n": 1,
+      "cost": {
+        "hide": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Dryer",
+      "id": "thread",
+      "n": 2,
+      "cost": {
+        "hide": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Smoker",
+      "id": "smoked",
+      "n": 1,
+      "cost": {
+        "fish": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "glass",
+      "n": 1,
+      "cost": {
+        "sand": 2,
+        "coal": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "bottle",
+      "n": 3,
+      "cost": {
+        "glass": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "brick",
+      "n": 3,
+      "cost": {
+        "clay": 1,
+        "coal": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "ironBar",
+      "n": 1,
+      "cost": {
+        "iron": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "copperBar",
+      "n": 1,
+      "cost": {
+        "copper": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "starBar",
+      "n": 1,
+      "cost": {
+        "star": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "turquoiseBar",
+      "n": 1,
+      "cost": {
+        "ore": 1,
+        "wood": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "silver",
+      "n": 1,
+      "cost": {
+        "iron": 3,
+        "coal": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "aurum",
+      "n": 1,
+      "cost": {
+        "silver": 3,
+        "dust": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Kiln",
+      "id": "coal",
+      "n": 2,
+      "cost": {
+        "wood": 2
+      },
+      "tier": 1
+    },
+    {
+      "at": "Enchanter",
+      "id": "edge",
+      "n": 1,
+      "cost": {
+        "ink": 1,
+        "silver": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Enchanter",
+      "id": "split",
+      "n": 1,
+      "cost": {
+        "ink": 1,
+        "resin": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Enchanter",
+      "id": "quarry",
+      "n": 1,
+      "cost": {
+        "ink": 1,
+        "ironBar": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Enchanter",
+      "id": "quiver",
+      "n": 1,
+      "cost": {
+        "ink": 1,
+        "pierce": 1
+      },
+      "tier": 1
+    },
+    {
+      "at": "Enchanter",
+      "id": "luck",
+      "n": 1,
+      "cost": {
+        "ink": 1,
+        "fish": 2
+      },
+      "tier": 1
+    },
+    {
+      "id": "turquoiseBar",
+      "cost": {
+        "ore": 1,
+        "wood": 1
+      },
+      "at": "Furnace",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "copperBar",
+      "cost": {
+        "copper": 1,
+        "wood": 1
+      },
+      "at": "Furnace",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "ironBar",
+      "cost": {
+        "iron": 1,
+        "wood": 1
+      },
+      "at": "Furnace",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "starBar",
+      "cost": {
+        "star": 1,
+        "wood": 1
+      },
+      "at": "Furnace",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "roast",
+      "cost": {
+        "meat": 1
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "meal",
+      "cost": {
+        "berry": 3
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "bread",
+      "cost": {
+        "wheat": 2,
+        "wood": 1
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "soup",
+      "cost": {
+        "fish": 1,
+        "berry": 1,
+        "wood": 1
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "cheese",
+      "cost": {
+        "milk": 2
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "stew",
+      "cost": {
+        "potato": 1,
+        "carrot": 1,
+        "squash": 1
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    },
+    {
+      "id": "omelet",
+      "cost": {
+        "egg": 2,
+        "tomato": 1
+      },
+      "at": "Fire",
+      "n": 1,
+      "tier": 1
+    }
+  ],
+  "en": {
+    "Smithy": "Forge",
+    "Anvil": "Anvil",
+    "Sawmill": "Sawmill",
+    "Mason": "Stonecutter",
+    "Loom": "Loom",
+    "Lab": "Alchemy table",
+    "Smoker": "Smokehouse",
+    "Kiln": "Smelter",
+    "Enchanter": "Enchanting table",
+    "Dryer": "Drying rack",
+    "spear": "Spear",
+    "knife": "Dagger",
+    "mallet": "War hammer",
+    "crossbow": "Crossbow",
+    "spade": "Shovel",
+    "sickle": "Sickle",
+    "saw": "Saw",
+    "shears": "Shears",
+    "scope": "Spyglass",
+    "lantern": "Lantern",
+    "pail": "Bucket",
+    "coal": "Coal",
+    "aurum": "Gold",
+    "silver": "Silver",
+    "gem": "Diamond",
+    "clay": "Clay",
+    "sand": "Sand",
+    "glass": "Glass",
+    "brick": "Brick",
+    "hide": "Hide",
+    "leather": "Leather",
+    "fabric": "Cloth",
+    "rope": "Rope",
+    "nail": "Nails",
+    "sheet": "Plate",
+    "gear": "Gear",
+    "oak": "Hardwood",
+    "fir": "Softwood",
+    "crystal": "Moon crystal",
+    "smoked": "Smoked fish",
+    "jersey": "Leather jacket",
+    "gilded": "Gold armor",
+    "arcane": "Crystal armor",
+    "pack1": "Trail pack",
+    "pack2": "Mountain pack",
+    "flare": "Fire arrow",
+    "pierce": "Steel arrow",
+    "bomb": "Mining charge",
+    "health": "Sap",
+    "haste": "Wind",
+    "fury": "Strength",
+    "salve": "Balm",
+    "tonic": "Tonic",
+    "ward": "Herbal shield",
+    "edge": "Blade rune",
+    "split": "Forest rune",
+    "quarry": "Mining rune",
+    "quiver": "Archer rune",
+    "luck": "Fishing rune",
+    "lens": "Lens",
+    "bottle": "Vessel",
+    "bolt": "Bolt",
+    "wheel": "Wheel",
+    "chisel": "Chisel",
+    "silk": "Canvas",
+    "coalBlock": "Briquette",
+    "ink": "Ink",
+    "thread": "Thread",
+    "resin": "Resin",
+    "steel": "Steel",
+    "board": "Beam",
+    "dust": "Stardust",
+    "waterJar": "Water",
+    "bundle": "Bundle",
+    "Fence": "Fence",
+    "FarmGate": "Gate",
+    "Table": "Table",
+    "wheat": "Wheat",
+    "carrot": "Carrot",
+    "potato": "Potato",
+    "squash": "Pumpkin",
+    "corn": "Corn",
+    "beet": "Beet",
+    "flax": "Flax",
+    "tomato": "Tomatoes",
+    "milk": "Milk",
+    "egg": "Eggs",
+    "wool": "Wool",
+    "bread": "Bread",
+    "cheese": "Cheese",
+    "stew": "Stew",
+    "omelet": "Omelet",
+    "bow": "Bow",
+    "arrow": "Arrows",
+    "rod": "Fishing rod",
+    "fish": "Fish",
+    "soup": "Fish soup",
+    "Furnace": "Furnace",
+    "turquoiseBar": "Turquoise alloy",
+    "copperBar": "Copper ingot",
+    "ironBar": "Iron ingot",
+    "starBar": "Star ingot",
+    "LampPost": "Street lamp",
+    "Cabin": "Cabin",
+    "Plot": "Garden bed",
+    "wood": "Wood",
+    "stone": "Stone",
+    "ore": "Turquoise",
+    "copper": "Copper",
+    "iron": "Iron",
+    "star": "Star ore",
+    "hoe": "Hoe",
+    "plate": "Armor",
+    "shield": "Shield",
+    "planks": "Planks",
+    "berry": "Berries",
+    "meat": "Meat",
+    "meal": "Berry snack",
+    "roast": "Roast",
+    "sword": "Sword",
+    "axe": "Axe",
+    "pick": "Pickaxe",
+    "torch": "Torch",
+    "Bench": "Workbench",
+    "Deck": "Floor",
+    "WindowWall": "Window wall",
+    "Wall": "Wall",
+    "Tent": "Tent",
+    "Log": "Log",
+    "Roof": "Awning",
+    "Fire": "Campfire",
+    "Keep": "Bastion",
+    "MineArch": "Support",
+    "Frost": "Snow fir",
+    "Beacon": "Wind stone",
+    "Chest": "Chest",
+    "Pillar": "Ancient column",
+    "Fir": "Fir",
+    "Spruce": "Pine",
+    "Maple": "Maple",
+    "Oak": "Oak",
+    "Berry": "Berries",
+    "Stone": "Boulder",
+    "Vein": "Turquoise vein",
+    "Ore": "Ore",
+    "Fox": "Fox",
+    "Hare": "Hare",
+    "Deer": "Deer",
+    "Spinner": "Turquoise spider",
+    "Wraith": "Crypt spirit",
+    "Wolf": "Shadow wolf",
+    "Boar": "Boar",
+    "Bat": "Night bat",
+    "Wagon": "Caravan",
+    "Posts": "Posts",
+    "Mill": "Mill",
+    "Well": "Well",
+    "Smith": "Miron the smith",
+    "Trader": "Lada the trader",
+    "Guardian": "Stone guardian",
+    "Wisp": "Wisp",
+    "Cinder": "Coal beetle"
+  }
+}
